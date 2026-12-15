@@ -42,5 +42,45 @@
     "file": "assets/demo-archive.md.txt",
     "release": "public",
     "demo": true
+  },
+  {
+    "id": "agent-collaboration",
+    "title": "AI Agent 协作规则",
+    "category": "AI 能力中心",
+    "kind": "配置模板",
+    "version": "1.0",
+    "summary": "可复制的 AI Agent 协作规则，涵盖需求理解、分级授权、工程执行、验证和交付。",
+    "file": "assets/agent-collaboration.md.txt",
+    "release": "public"
+  },
+  {
+    "id": "skill-quality",
+    "title": "AI Skill 设计与验收方法",
+    "category": "AI 能力中心",
+    "kind": "方法指南",
+    "version": "1.0",
+    "summary": "Skill 适用边界、最小目录结构、测试矩阵、质量门禁与版本发布记录。",
+    "file": "assets/skill-quality.md.txt",
+    "release": "public"
+  },
+  {
+    "id": "weekly-report",
+    "title": "AI 周报提炼与工作复盘模板",
+    "category": "模板资源库",
+    "kind": "提示词模板",
+    "version": "1.0",
+    "summary": "工作梳理、价值提炼、深度复盘、表达优化的一键提示词与周报模板。",
+    "file": "assets/weekly-report.md.txt",
+    "release": "public"
+  },
+  {
+    "id": "knowledge-archive-guide",
+    "title": "AI 生成成果归档与分享指南",
+    "category": "AI 能力中心",
+    "kind": "操作指南",
+    "version": "1.0",
+    "summary": "知识资产字段、稳定资源 ID、版本管理、公开授权、GitHub Pages 归档与发布验收。",
+    "file": "assets/knowledge-archive-guide.md.txt",
+    "release": "public"
   }
 ]
