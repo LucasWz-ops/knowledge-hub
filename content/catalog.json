@@ -1,0 +1,35 @@
+[
+  {
+    "id": "demo-study",
+    "title": "公开研究报告示例",
+    "category": "业务与战略",
+    "kind": "研究报告",
+    "version": "1.0",
+    "summary": "用于演示研究报告的归档、检索与下载。",
+    "file": "assets/demo-study.md.txt",
+    "release": "public",
+    "demo": true
+  },
+  {
+    "id": "demo-template",
+    "title": "项目任务跟踪模板",
+    "category": "模板资源库",
+    "kind": "表格模板",
+    "version": "1.0",
+    "summary": "可下载的通用项目任务表。",
+    "file": "assets/demo-template.csv",
+    "release": "public",
+    "demo": true
+  },
+  {
+    "id": "demo-html",
+    "title": "HTML 交付页示例",
+    "category": "工具与应用",
+    "kind": "网页",
+    "version": "1.0",
+    "summary": "可在线打开的独立 HTML 成果示例。",
+    "file": "assets/demo-html.html",
+    "release": "public",
+    "demo": true
+  }
+]

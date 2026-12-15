@@ -1,0 +1,29 @@
+site_name: Lucas Knowledge Hub
+site_description: 公开知识成果与资源中心
+site_url: https://lucaswz-ops.github.io/knowledge-hub/
+repo_url: https://github.com/LucasWz-ops/knowledge-hub
+use_directory_urls: false
+theme:
+  name: material
+  language: zh
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: 深色模式
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: 浅色模式
+  features:
+    - navigation.top
+    - search.suggest
+    - search.highlight
+plugins:
+  - search:
+      lang: zh
+markdown_extensions:
+  - attr_list
+  - tables
