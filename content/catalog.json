@@ -82,5 +82,75 @@
     "summary": "知识资产字段、稳定资源 ID、版本管理、公开授权、GitHub Pages 归档与发布验收。",
     "file": "assets/knowledge-archive-guide.md.txt",
     "release": "public"
+  },
+  {
+    "id": "badminton-tournament",
+    "title": "羽毛球赛事工作台",
+    "category": "工具与应用",
+    "kind": "互动网页",
+    "version": "1.0",
+    "summary": "单页赛事工具：参赛名单、现场抽签、混双配对、对阵图、赛程记分和本机备份。预设为虚构名单；使用自定义赛制，非官方赛制说明。数据保存在当前浏览器，请勿录入不宜公开的个人资料。",
+    "file": "assets/badminton-tournament.html",
+    "release": "public"
+  },
+  {
+    "id": "image-quality",
+    "title": "AI 图片生成质量控制规范",
+    "category": "AI 能力中心",
+    "kind": "质量规范",
+    "version": "1.0",
+    "summary": "单图任务卡、内容与技术质量门禁、逐项验收及失败恢复。",
+    "file": "assets/image-quality.md.txt",
+    "release": "public"
+  },
+  {
+    "id": "image-split-method",
+    "title": "图片拆分与高清素材生产方法",
+    "category": "AI 能力中心",
+    "kind": "方法指南",
+    "version": "1.0",
+    "summary": "保真提取、修复增强与独立参考重绘的模式选择及验收清单。",
+    "file": "assets/image-split-method.md.txt",
+    "release": "public"
+  },
+  {
+    "id": "local-meeting-translation",
+    "title": "本地 AI 会议翻译工具指南",
+    "category": "工具与应用",
+    "kind": "操作指南",
+    "version": "1.0",
+    "summary": "本地语音识别与英文提词链路、配置步骤、翻译提示词和故障排查。",
+    "file": "assets/local-meeting-translation.md.txt",
+    "release": "public"
+  },
+  {
+    "id": "open-source-reuse",
+    "title": "GitHub 开源项目复用与开发方法",
+    "category": "AI 能力中心",
+    "kind": "方法指南",
+    "version": "1.0",
+    "summary": "候选项目筛选、许可证审核、复用深度、工程验证和交付。",
+    "file": "assets/open-source-reuse.md.txt",
+    "release": "public"
+  },
+  {
+    "id": "project-lifecycle",
+    "title": "AI 项目全生命周期管理方法",
+    "category": "业务与战略",
+    "kind": "方法指南",
+    "version": "1.0",
+    "summary": "七阶段项目管理、阶段准出、授权控制、验证证据及复盘。",
+    "file": "assets/project-lifecycle.md.txt",
+    "release": "public"
+  },
+  {
+    "id": "product-design-method",
+    "title": "AI 辅助产品需求与方案设计方法",
+    "category": "产品创新",
+    "kind": "方法指南",
+    "version": "1.0",
+    "summary": "BRD、PRD、商业测算示例、需求任务卡和方案评审提示词。",
+    "file": "assets/product-design-method.md.txt",
+    "release": "public"
   }
 ]

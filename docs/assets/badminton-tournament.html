@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#104b3c"><title>羽毛球赛事工作台 · 抽签、赛程与记分</title><style>:root{--bg:#f4f5ef;--paper:#fffefa;--ink:#142e27;--muted:#596b60;--green:#15533f;--deep:#103f33;--line:#d5dcd0;--pale:#e9f1da;--lime:#dbed8d;--amber:#805925;--n:"Bahnschrift","Arial",sans-serif;font-family:"Inter","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--bg);font-synthesis:weight}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-size:15px;line-height:1.6}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.44}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d58627;outline-offset:3px}h1,h2,h3,h4,p,figure,fieldset,dl,dd{margin:0}h1,h2,h3,h4{line-height:1.27}h1{font-size:clamp(31px,3.15vw,47px);letter-spacing:-.062em}h2{font-size:clamp(21px,2vw,29px);letter-spacing:-.045em}h3{font-size:18px;letter-spacing:-.025em}h4{font-size:15px}.wrap{width:min(1216px,calc(100% - 68px));margin:auto}.symbols{width:0;height:0;position:absolute;overflow:hidden}.icon,.mark svg{width:1.16em;height:1.16em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em;flex:none}.mast{background:var(--paper);border-bottom:1px solid var(--line)}.mash{display:flex;align-items:center;gap:33px;min-height:66px}.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:17px;white-space:nowrap;letter-spacing:-.04em}.mark{width:35px;height:35px;display:grid;place-items:center;color:var(--lime);background:var(--deep);border-radius:9px}.mark svg{width:27px;height:27px}nav{display:flex;align-self:stretch;gap:22px}.navBtn,.toolsBtn,.textBtn,.close{background:none;color:var(--muted);border:0}.navBtn{white-space:nowrap;box-shadow:inset 0 -3px transparent;font-weight:640;font-size:14px;padding:3px 0 0}.navBtn.sel{box-shadow:inset 0 -3px var(--green);color:var(--green)}.toolsBtn{margin-left:auto;display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;font-weight:650;padding:9px}.pageHead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:32px 0 22px}.pageHead p{color:var(--muted);margin-top:6px;font-size:14px}.metrics{display:flex;align-items:center;gap:0;font-size:12px;color:var(--muted)}.metric{padding:0 18px;border-left:1px solid var(--line);text-align:center;white-space:nowrap}.metric:first-child{border-left:0}.metric:last-child{padding-right:0}.metric b{display:block;font:650 27px/1.25 var(--n);color:var(--deep);font-variant-numeric:tabular-nums}.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:23px;border:1px solid #cdd7c8;border-radius:11px;overflow:hidden;background:var(--paper)}.day{display:flex;align-items:center;gap:12px;border:none;border-right:1px solid #d5ddd0;background:none;padding:12px 16px;text-align:left;min-width:0;color:var(--ink)}.day:last-child{border:0}.day.sel{background:#e5eecf;box-shadow:inset 0 -3px #63844e}.day>strong{font-size:17px;flex:none}.day small{display:block;font-size:11px;color:var(--muted)}.day span{display:block;font-size:13px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}.sectionHead,.panelHead,.actions,.row,.spread,.controls{display:flex;align-items:center;gap:10px}.spread,.sectionHead,.panelHead{justify-content:space-between}.sectionHead{margin:21px 0 12px}.sectionHead p,.muted,.hint{color:var(--muted)}.hint,.small{font-size:13px}.micro{font-size:12px;color:var(--muted)}.actions,.controls{flex-wrap:wrap}.button,.secondary,.primary,.danger,.limeBtn,.ghostBtn,.minor,.chipBtn{border:1px solid #b9c7b9;border-radius:6px;padding:8px 13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:650;font-size:13px;line-height:1.4;background:var(--paper);color:var(--green);text-decoration:none}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover:not(:disabled){background:#0a392d}.secondary:hover:not(:disabled),.minor:hover:not(:disabled){background:#eaf1df}.limeBtn{background:var(--lime);color:var(--deep);border-color:var(--lime);font-size:15px;padding:10px 18px}.limeBtn:hover:not(:disabled){background:#ecf7af}.ghostBtn{background:transparent;border:1px solid #81a797;color:#f3f7e7}.minor,.chipBtn{padding:5px 9px;font-size:12px}.chipBtn.sel{background:var(--green);color:white;border-color:var(--green)}.danger{color:#8c3425;border-color:#d5afa5;background:#fffaf7}.textBtn{color:var(--green);text-decoration:underline;text-underline-offset:3px;font-size:13px;padding:3px}.drawLayout{display:grid;grid-template-columns:minmax(300px,.86fr) minmax(0,1.4fr);gap:16px;align-items:stretch}.panel,.pool,.courtCard,.matchCard,.printBox,.rankBox{border:1px solid var(--line);background:var(--paper);border-radius:12px}.panel{padding:19px 21px}.panelHead{margin-bottom:8px}.panelHead h3{display:flex;align-items:center;gap:8px}.total{font:700 13px var(--n);border:1px solid #cdd9c7;border-radius:4px;padding:2px 6px;color:#4f6955}.rosterDeck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}.personCard{display:flex;align-items:center;gap:7px;padding:8px;border:1px solid #cbd5c6;border-radius:7px;min-height:41px;background:#f8faf3;min-width:0;cursor:grab;user-select:none;position:relative}.personCard:active{cursor:grabbing}.personCard .handle{width:10px;height:20px;flex:none;touch-action:none;cursor:grab;background:radial-gradient(circle,#88a091 1.1px,transparent 1.4px) 0 1px/4px 5px}.personCard .label{font-size:13px;font-weight:650;overflow-wrap:anywhere;min-width:0;flex:1;line-height:1.35}.personCard button{color:var(--green);border:none;background:transparent;font-size:18px;padding:0 3px;line-height:24px}.personCard .code{display:none}.rosterFoot{margin-top:13px;font-size:12px;color:var(--muted)}.pool{display:flex;flex-direction:column;position:relative;overflow:hidden;background:#124b3d;color:#f4f8e9;border-color:#144837;padding:20px 22px}.pool .poolTop{display:flex;align-items:start;justify-content:space-between;gap:14px}.pool h2{font-size:24px;letter-spacing:-.035em}.pool .poolTop p{color:#d2e5d5;font-size:13px;margin-top:3px}.poolCount{display:flex;align-items:baseline;gap:4px;white-space:nowrap;font:600 17px/1 var(--n);color:#bdd4b9}.poolCount b{color:var(--lime);font-size:38px;letter-spacing:-.07em}.drop{border:1.5px dashed #80a795;border-radius:8px;margin:15px 0;padding:15px;flex:1;background:#1a5546;display:flex;flex-direction:column;justify-content:center;min-height:149px}.drop.over,.deckTarget.over{outline:3px solid #bcce57;outline-offset:-3px;background-color:#2f7158}.deckTarget.over{background:#eff4d8}.dropEmpty{display:grid;place-items:center;gap:6px;text-align:center;color:#e9f2de}.dropEmpty>.icon{width:36px;height:36px;color:var(--lime);stroke-width:1.25}.dropEmpty b{font-size:17px}.dropEmpty small{color:#c3d7ca;font-size:12px}.pool .rosterDeck{margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}.pool .personCard{background:#306954;border-color:#608f73;color:white;min-height:37px}.pool .personCard .handle{background-image:radial-gradient(circle,#c0d8ba 1.1px,transparent 1.4px)}.pool .personCard button{color:#e1eed7}.poolBottom{display:flex;justify-content:space-between;align-items:center;gap:12px}.switch{font-size:12px;display:inline-flex;align-items:center;gap:6px;color:inherit;cursor:pointer}.switch input{accent-color:#668b49}.bar{height:5px;background:#346f59;border-radius:4px;margin-top:13px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--lime);transition:width .2s}.drawResult{border:1px solid var(--line);background:var(--paper);border-radius:12px;overflow:hidden}.drawResult .banner{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:19px 22px;background:var(--deep);color:white}.drawResult .banner p{color:#d0e0cc;font-size:13px;margin-top:4px}.resultBody{padding:19px}.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stage{background:#f3f6eb;border:1px solid #dee5d6;border-radius:8px;padding:11px 13px}.stage h4{margin-bottom:6px}.stage p{font-size:13px;color:var(--muted);margin:5px 0;overflow-wrap:anywhere}.stage b{color:var(--ink)}.reveal{animation:reveal .48s ease-out}@keyframes reveal{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.guideStrip{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#eaf0de;border-left:3px solid #809e4d;margin:16px 0;padding:11px 14px;border-radius:0 6px 6px 0;font-size:13px}.guideStrip>div+div{border-left:1px solid #bdcbb0;padding-left:16px}.guideStrip b{margin-right:6px}.infoBar{background:#eef2e5;border-left:3px solid #82a05f;padding:10px 13px;font-size:13px;margin:12px 0}.empty{padding:15px 0;color:var(--muted);font-size:14px}.courtRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin:13px 0}.courtCard{padding:14px 17px;border-top:3px solid #8faa61}.courtCard.live{border-top-color:#bd762d}.courtCard p{margin-top:5px;font-size:13px;overflow-wrap:anywhere}.state{display:inline-block;font-size:11px;line-height:1.5;background:#eef1e6;color:#50634d;padding:2px 7px;border-radius:4px;white-space:nowrap}.state.live{color:#785023;background:#f9ebc6}.state.done{color:#205c3c;background:#deeed5}.state.wait{color:#647568;background:#f1f2ed}.matchList{display:grid;gap:7px}.matchCard{padding:11px 15px;display:grid;grid-template-columns:95px minmax(0,1fr) auto;align-items:center;gap:14px;border-radius:7px}.matchInfo{font:650 18px/1.2 var(--n);color:var(--deep)}.matchInfo small{font:500 12px/1.6 var(--n);color:var(--muted);display:block}.matchSides{font-weight:700;overflow-wrap:anywhere}.vs{display:inline-block;margin:0 6px;color:var(--muted);font:600 11px var(--n)}.matchMeta{font-size:12px;color:var(--muted);margin-top:2px}.matchAct{display:flex;align-items:center;gap:9px}.resultScore{color:var(--green);font-weight:700}.listTable{border-collapse:collapse;text-align:left;width:100%;font-size:13px}.listTable th,.listTable td{padding:8px 7px;border-bottom:1px solid #dde3d8;vertical-align:middle}.listTable thead{font-size:12px;color:var(--muted);background:#f0f3e7}.listTable tbody tr:last-child td{border-bottom:0}.listTable td{overflow-wrap:anywhere}.tableWrap{overflow:auto}.twoCols{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}.pairLine{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.pairLine b{overflow-wrap:anywhere}.tags{display:flex;gap:4px;flex-wrap:wrap}.tag{border-radius:3px;background:#eaf1db;padding:1px 6px;font-size:11px;white-space:normal}.ranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.rankBox{padding:16px}.rankBox h3{margin-bottom:4px}.podium{list-style:none;padding:0;margin:12px 0}.podium li{border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;padding:9px 0}.podium b{font-size:15px;overflow-wrap:anywhere}.podium span{color:var(--muted);font-size:12px;white-space:nowrap}.podium li:first-child{background:#f0f3dc}.scoreLine{display:flex;align-items:center;gap:8px}.rankBox .listTable{font-size:12px}.rankBox .listTable th,.rankBox .listTable td{padding:6px 3px}.summaryBox{padding:13px 15px;background:#eaf0de;border-radius:7px;font-size:14px;margin:10px 0}.toolsRow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.forms{display:grid;gap:13px;margin-top:12px}.inputRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.field{display:grid;gap:5px;flex:1;min-width:95px}.field span,legend{font-size:12px;font-weight:700;color:var(--muted)}input:not([type=checkbox]),select{padding:8px 9px;min-width:0;border:1px solid #b9c7b9;border-radius:5px;color:var(--ink);background:#fff;max-width:100%}input[type=checkbox]{accent-color:var(--green)}fieldset{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:0}.formFooter{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:13px;margin-top:14px}.gameRow{display:grid;grid-template-columns:55px minmax(0,1fr) 10px minmax(0,1fr);align-items:center;gap:8px;margin:7px 0;font-size:13px}.gameRow input{text-align:center;font:650 18px var(--n);width:100%}.gameRow input:disabled{background:#edf0e6;color:var(--muted)}.settingsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.settingsDay{border:1px solid var(--line);border-radius:6px;padding:9px}.settingsDay .field{min-width:57px}.settingsDay input{width:100%}.settingsDay>.inputRow{gap:5px;margin-top:5px}.setEvent{display:grid;grid-template-columns:1fr 98px;gap:8px;margin-top:7px}.dangerZone{margin-top:14px}.smallNote{color:var(--muted);font-size:12px;margin:7px 0}.dragGhost{position:fixed;z-index:999;pointer-events:none;opacity:.95;padding:7px 13px;border-radius:5px;background:var(--deep);color:white;box-shadow:0 6px 18px #0003;font-size:13px}dialog{border:1px solid #cbd7c6;border-radius:13px;padding:0;background:var(--paper);color:var(--ink);max-width:min(590px,calc(100vw - 24px));width:570px;max-height:87dvh;box-shadow:0 18px 65px #15362533}dialog::backdrop{background:#16291fb0}.dialog-frame{padding:20px 23px}.dialog-top{display:flex;gap:10px;align-items:center;justify-content:space-between}.dialog-top h2{font-size:23px}.close{font-size:25px;line-height:1;min-width:32px;min-height:32px}.dialog-frame p{margin-top:8px}.dialog-frame .actions{margin-top:10px}#dialogError{color:#913f2a;font-size:13px;margin-top:7px}#toast{position:fixed;z-index:9;left:50%;bottom:20px;transform:translateX(-50%);background:#142f24;color:white;padding:9px 17px;border-radius:7px;max-width:90vw;width:max-content;font-size:13px;box-shadow:0 5px 20px #0002}#toast:empty{display:none}#persistence{margin-top:25px;padding:10px 0 28px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}#persistence.warn{color:#93412d}.inset{margin-top:14px}a{color:var(--green);text-underline-offset:3px}.divider{border:0;border-top:1px solid var(--line);margin:15px 0}#printView{display:none}
+@media(max-width:920px){.wrap{width:calc(100% - 36px)}.mash{gap:18px}nav{gap:14px}.drawLayout{grid-template-columns:minmax(250px,.87fr) minmax(0,1.15fr)}.pool{padding:15px}.panel{padding:15px}.ranks{grid-template-columns:1fr}.rankBox .podium{display:flex;gap:9px}.rankBox .podium li{flex:1}.day{padding:10px}.stages{grid-template-columns:1fr 1fr}.pool .rosterDeck{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.wrap{width:calc(100% - 26px)}.mash{display:grid;grid-template-columns:1fr auto;gap:0;min-height:0}.brand{min-height:51px;font-size:16px}.mark{height:30px;width:30px}nav{grid-column:1/-1;grid-row:2;gap:0;justify-content:space-between;height:39px}.navBtn{font-size:13px}.toolsBtn{grid-column:2;grid-row:1;padding:5px}.pageHead{margin:19px 0 14px;align-items:start}.pageHead p{font-size:12px}.metrics{display:none}.days{margin-bottom:12px}.day{flex-direction:column;align-items:start;gap:0;padding:8px 6px}.day>strong{font-size:14px}.day span{font-size:11px}.day small{display:none}.drawLayout,.twoCols{grid-template-columns:1fr;gap:10px}.rosterDeck{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}.personCard{padding:5px;gap:3px;min-height:35px}.personCard .label{font-size:12px}.personCard .handle{width:9px}.pool .rosterDeck{grid-template-columns:repeat(3,minmax(0,1fr))}.pool{padding:14px}.pool h2{font-size:21px}.drop{min-height:110px;margin:9px 0;padding:9px}.poolCount b{font-size:32px}.guideStrip,.stages{grid-template-columns:1fr;gap:6px}.guideStrip>div+div{padding:0;border:0}.sectionHead{align-items:start;flex-wrap:wrap;margin-top:15px}.drawResult .banner{flex-wrap:wrap;padding:15px}.matchCard{padding:9px 11px;grid-template-columns:65px minmax(0,1fr);gap:5px 8px}.matchInfo{font-size:16px}.matchAct{grid-column:2}.listTable th,.listTable td{padding:6px 4px}.courtRow{grid-template-columns:1fr}.courtCard{padding:10px 14px}.dialog-frame{padding:15px}.dialog-top h2{font-size:20px}.settingsGrid{grid-template-columns:1fr}.rankBox .podium{display:block}.poolBottom{gap:6px;flex-wrap:wrap}.resultBody{padding:13px}.guideStrip{margin-top:10px}.panelHead .textBtn{font-size:12px}.brand .mark svg{width:23px;height:23px}}
+.attendanceList{margin:12px 0}.attendRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(136px,auto);align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.attendRow b{overflow-wrap:anywhere}.attendRow select{padding:6px 9px;border:1px solid #b7c6b9;border-radius:6px;background:var(--paper);color:var(--ink)}.state.held{background:#fff1d3;color:#704a18}.poolBottom,.poolBottom .actions,.matchAct,.toolsRow{flex-wrap:wrap}.personCard{touch-action:none}
+@media(max-width:400px){.attendRow{grid-template-columns:minmax(0,1fr) minmax(113px,auto)}.attendRow select{font-size:13px}.matchAct{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@page{size:A4 portrait;margin:12mm}
+@media print{.mast,#main,#persistence,#toast,dialog,.symbols,.dragGhost{display:none!important}body,:root{background:white;color:#111}#printView{display:block;font:10pt/1.45 "Microsoft YaHei",sans-serif}#printView h1{font-size:21pt;margin:0 0 5mm}#printView h2{font-size:14pt;margin:5mm 0 2mm}#printView h3{font-size:11pt}#printView table{border-collapse:collapse;width:100%;font-size:9pt;margin:2mm 0}#printView th,#printView td{border:1px solid #aeb9ab;padding:2mm;text-align:left}#printView tr{break-inside:avoid}#printView thead{display:table-header-group}.printBox{padding:3mm;margin:3mm 0;border-radius:0;break-inside:avoid}#printView .note{font-size:9pt;margin:2mm 0}#printView .rankBox{break-inside:avoid}}
+.bracketSection{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto}.bracketPaths{display:flex;align-items:flex-start;gap:20px;min-width:max-content}.bracketPath{min-width:220px;text-align:center;flex:1}.bracketPath h4{color:var(--green);margin-bottom:12px}.bracketTree{display:flex;flex-direction:column;align-items:center}.bracketChildren{display:flex;align-items:flex-end;gap:12px}.bracketChildren>*{position:relative}.bracketChildren>*:after{content:"";display:block;height:12px;border-right:1px solid #9db29f;width:50%}.bracketChildren>*:first-child:not(:last-child):before,.bracketChildren>*:last-child:not(:first-child):before{content:"";position:absolute;bottom:0;width:50%;border-bottom:1px solid #9db29f}.bracketChildren>*:first-child:before{right:0}.bracketChildren>*:last-child:before{left:0}.bracketJoin{height:12px;border-left:1px solid #9db29f}.bracketLeaf{background:#edf3e8;border:1px solid #ccdbca;border-radius:8px;padding:10px;min-width:112px;max-width:200px;overflow-wrap:anywhere;font-weight:650}.bracketMatch{text-align:left;background:#fff;border:1px solid #cad9ca;border-radius:9px;width:220px;overflow:hidden}.bracketMeta,.bracketFoot{padding:7px 10px;background:#f2f6ef;font-size:12px;color:var(--muted)}.bracketMeta{display:flex;justify-content:space-between;gap:8px}.bracketMeta b{color:var(--green)}.bracketSide{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1px solid #e8eee6;min-height:38px}.bracketSide span{overflow-wrap:anywhere}.bracketSide b{white-space:nowrap;font-size:12px}.bracketSide.winner{background:#e8f3d7;color:var(--green);font-weight:750}.bracketFinals{display:flex;gap:14px;flex-wrap:wrap}.bracketPodium{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.bracketPodium div{background:#f2f6e8;border-radius:8px;padding:9px 12px;min-width:130px;flex:1}.bracketPodium span{display:block;font-size:12px;color:var(--muted)}.bracketPodium b{overflow-wrap:anywhere}@media print{#printView .bracketSection{overflow:visible;break-inside:auto}#printView .bracketPaths{display:block;min-width:0}#printView .bracketPath{margin:0 0 5mm;break-inside:avoid}#printView .bracketPath{min-width:0;flex:0 1 auto}#printView .bracketChildren{gap:2px}#printView .bracketMatch{width:47mm;break-inside:avoid}#printView .bracketLeaf{min-width:17mm;max-width:40mm;padding:1mm;font-size:8pt}#printView .bracketSide,#printView .bracketMeta,#printView .bracketFoot{padding:1mm;font-size:8pt;min-height:0}#printView .bracketFinals{gap:3mm}#printView .bracketPodium div{min-width:0}}
+@media print{#printView .bracketPaths{display:block}#printView .bracketPath{margin:0 0 5mm;break-inside:avoid}#printView .bracketPath h4{text-align:left}}
+@media print{#printView .bracketSection button{display:none!important}}
+</style></head>
+<body><svg class="symbols" aria-hidden="true"><defs>
+<symbol id="shuttle" viewBox="0 0 32 32"><path d="m5.3 21.2 10.4-16 3.8 2.2 3.9.7.8 3.8 2.9 3.4-16 10.1zM8.4 22.8 19.5 7.4m-9.7 17 14.4-12.5M6.7 19.4l6.3 5.9M5.8 21.5l-2 2.5a3.3 3.3 0 0 0 5.1 4.2l2.1-2.5"/></symbol>
+<symbol id="tickets" viewBox="0 0 24 24"><path d="m5 10 11-5 3 6M3 12h18v9H3zM7 15h6m-6 3h4m6-3v3"/></symbol>
+<symbol id="drawIcon" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 3M3 18h3c2.3 0 3.6-2.2 5-4.6M13 8.4C14.5 6.6 16 6 18 6h3m-4-3 4 3-4 4"/></symbol>
+<symbol id="settingsIcon" viewBox="0 0 24 24"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+<symbol id="printIcon" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7zM17 11h1"/></symbol>
+<symbol id="teamIcon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2.5A5.5 5.5 0 0 1 8.5 12H10a5.5 5.5 0 0 1 5.5 5.5V20M15 5a3 3 0 0 1 0 6m2 2a5 5 0 0 1 4 5v2"/></symbol>
+</defs></svg>
+<header class="mast"><div class="wrap mash"><div class="brand"><span class="mark"><svg viewBox="0 0 32 32"><use href="#shuttle"/></svg></span>羽毛球赛事工作台</div><nav id="nav" aria-label="赛事功能"></nav><button class="toolsBtn" data-action="settings"><svg class="icon"><use href="#settingsIcon"/></svg><span>赛事设置</span></button></div></header>
+<main class="wrap" id="main"></main><p id="persistence" class="wrap"></p>
+<dialog id="dialog"><div class="dialog-frame"><div class="dialog-top"><h2 id="dialogTitle"></h2><button data-action="close" class="close" aria-label="关闭">×</button></div><div id="dialogBody"></div><div id="dialogError" role="alert"></div></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div><div id="printView"></div><input type="file" id="backupInput" accept=".json,application/json" hidden>
+<noscript>请在浏览器中打开本文件并启用 JavaScript，以使用现场抽签和记分。</noscript>
+<script>"use strict";
+const T = (() => {
+  const ids = ["ms","ws","xd"];
+  const weekdays = ["周二","周三","周四","周五"];
+  const allowed = (id,sex) => id === "xd" || (id === "ms" && sex === "M") || (id === "ws" && sex === "F");
+  const pad = n => String(n).padStart(2, "0");
+  const uid = () => Array.from(crypto.getRandomValues(new Uint32Array(3)), n=>n.toString(36)).join("-");
+  const now = () => new Date().toISOString();
+  const EMPTY=Symbol("empty-bracket-place");
+  function initial(){
+    const people = Array.from({length:18}, (_,i) => {
+      const male = i<11;
+      return {id:"p"+pad(i+1),name:(male?"男选手 ":"女选手 ")+pad(male?i+1:i-10),sex:male?"M":"F",entries:[male?"ms":"ws","xd"]};
+    });
+    return {format:2,revision:uid(),people,pairs:[],holds:{},events:Object.fromEntries(ids.map((id,i)=>[id,{
+      name:["男单","女单","混双"][i],day:i,auto:true,pool:[],absent:[],paused:false,order:null,drawnAt:null,lot:null,lotAt:null,ruling:null,finalDraw:null,finalDrawAt:null,legacyFinal:false
+    }])),pairTarget:7,days:weekdays.map(()=>({start:"09:00",courts:2,minutes:30,rest:10})),records:{}};
+  }
+  function entrants(s,e) {
+    return e==="xd" ? s.pairs.map(p=>p.id) : s.people.filter(p=>allowed(e,p.sex)&&p.entries.includes(e)).map(p=>p.id);
+  }
+  function required(s,e){return e==="xd"?s.pairTarget:entrants(s,e).length;}
+  function members(s,e,id){
+    if(!id)return [];
+    if(e!=="xd")return [id];
+    const pair=s.pairs.find(p=>p.id===id);
+    return pair?[pair.m,pair.f]:[];
+  }
+  function person(s,id){return s.people.find(p=>p.id===id)?.name||"待定";}
+  function label(s,e,id){return members(s,e,id).map(x=>person(s,x)).join(" / ")||"待定";}
+  function shuffle(source) {
+    const shuffled=source.slice(), word=new Uint32Array(1);
+    for(let i=shuffled.length-1;i>0;i--){
+      const size=i+1, limit=0x100000000-(0x100000000%size);
+      do {crypto.getRandomValues(word);} while(word[0]>=limit);
+      const j=word[0]%size;
+      [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+    }
+    return shuffled;
+  }
+  function available(s,e){const absent=new Set(s.events[e].absent);return entrants(s,e).filter(id=>!absent.has(id));}
+  function expected(s,e){return Math.max(0,required(s,e)-s.events[e].absent.length);}
+  function autoReady(s,e){
+    const v=s.events[e],n=expected(s,e);
+    return !v.order&&!v.paused&&n>=3&&available(s,e).length===n&&v.pool.length===n;
+  }
+  function performDraw(s,e,actual=false){
+    const v=s.events[e],eligible=available(s,e),n=v.pool.length;
+    if(v.order||v.paused)throw Error("请先回到开放的签池。");
+    if(n<2||new Set(v.pool).size!==n||v.pool.some(x=>!eligible.includes(x)))throw Error("请加入至少两名实际到场选手或两对完整组合。");
+    if(!actual&&!autoReady(s,e))throw Error("人数未齐，请确认按实际入池名单开签。");
+    v.order=shuffle(v.pool);v.drawnAt=now();
+  }
+  function cleanPools(s){
+    for(const e of ids){
+      const v=s.events[e],valid=new Set(entrants(s,e));
+      v.absent=v.absent.filter(id=>valid.has(id));
+      v.pool=v.pool.filter(id=>valid.has(id)&&!v.absent.includes(id));
+    }
+  }
+  function legalGame(a,b){
+    if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0)return false;
+    const high=Math.max(a,b),low=Math.min(a,b);
+    return (high===15&&low<=13)||(high===16&&(low===14||low===15));
+  }
+  function score(games){
+    if(!Array.isArray(games)||games.length<2||games.length>3)return null;
+    const wins=[0,0],points=[0,0];
+    for(const g of games){
+      if(!Array.isArray(g)||g.length!==2||wins.includes(2)||!legalGame(g[0],g[1]))return null;
+      wins[g[0]>g[1]?0:1]++;points[0]+=g[0];points[1]+=g[1];
+    }
+    const winner=wins.indexOf(2);
+    return winner<0?null:{winner,wins,points};
+  }
+  function bracket(s,e,count){
+    const event=s.events[e], n=count??(event.order?.length??(event.paused?0:expected(s,e))), list=[], lookup={};
+    const seed=i=>({slot:i}), won=id=>({win:id});
+    if(n<2)return {list,lookup,finalists:[],byes:[],first:[]};
+    let tokens=Array.from({length:n},(_,i)=>seed(i)),capacity=3,round=0;
+    while(capacity<n)capacity*=2;
+    let byes=[],first=[];
+    function add(stage,index,l,r){
+      const id=e+"-"+stage+"-"+(index+1),isFinal=stage==="F"||stage==="S",isQual=stage==="Q";
+      const prefix={ms:"M",ws:"W",xd:"X"}[e];
+      const code=prefix+"-"+(stage==="S"?"S":isFinal?"F":isQual?"Q":stage)+" "+pad(index+1);
+      const match={id,e,stage,index,round,code,refs:[l,r],final:isFinal,qual:isQual,day:isFinal?3:event.day};
+      lookup[id]=match;list.push(match);
+      return won(id);
+    }
+    while(tokens.length>3){
+      const half=capacity/2, plays=tokens.length-half, next=[];
+      for(let i=0;i<plays;i++)next.push(add(half===3?"Q":"R"+(round+1),i,tokens[i*2],tokens[i*2+1]));
+      if(round===0){byes=tokens.slice(2*plays);first=next.map(r=>lookup[r.win]);}
+      next.push(...tokens.slice(plays*2));tokens=next;capacity=half;round++;
+    }
+    if(event.legacyFinal){
+      (tokens.length===2?[[0,1]]:[[0,1],[1,2],[2,0]]).forEach(([a,b],i)=>add("F",i,tokens[a],tokens[b]));
+    }else if(tokens.length===2){add("F",0,tokens[0],tokens[1]);}
+    else{
+      const semi=add("S",0,{draw:0},{draw:1});
+      add("F",0,semi,{draw:2});
+    }
+    return {list,lookup,finalists:tokens,byes,first};
+  }
+  function outcome(r){
+    if(r?.status!=="done")return null;
+    if(r.method==="absence")return {administrative:true,winner:r.missing.length===2?null:r.sides.findIndex(x=>!r.missing.includes(x))};
+    return score(r.games);
+  }
+  function slotState(s,e,ref,b){
+    if("slot" in ref)return s.events[e].order?.[ref.slot]??null;
+    if("draw" in ref){
+      if(s.events[e].finalDraw)return s.events[e].finalDraw[ref.draw];
+      const data=b||bracket(s,e),places=data.finalists.map(x=>slotState(s,e,x,data));
+      if(places.every(x=>x!==null)){
+        const remaining=places.filter(x=>x!==EMPTY);
+        if(remaining.length===2)return [remaining[0],EMPTY,remaining[1]][ref.draw];
+        if(remaining.length<2)return EMPTY;
+      }
+      return null;
+    }
+    const rec=s.records[ref.win],result=outcome(rec);
+    if(result)return result.winner===null?EMPTY:rec.sides[result.winner];
+    const data=b||bracket(s,e), parent=data.lookup[ref.win];
+    if(!parent)return null;
+    const [a,c]=parent.refs.map(r=>slotState(s,e,r,data));
+    return a===EMPTY?c:c===EMPTY?a:null;
+  }
+  function resolve(s,e,ref,b){const value=slotState(s,e,ref,b);return value===EMPTY?null:value;}
+  function vacancy(s,m,b){return m.refs.some(r=>slotState(s,m.e,r,b)===EMPTY);}
+  function sides(s,m){return m.refs.map(r=>resolve(s,m.e,r));}
+  function fallback(s,b,e,ref){
+    const who=slotState(s,e,ref,b);
+    if(who===EMPTY)return "空位（双方弃权）";
+    if(who)return label(s,e,who);
+    if("slot" in ref)return "签位 "+pad(ref.slot+1);
+    if("draw" in ref)return ["周五抽签 1","周五抽签 2","周五轮空"][ref.draw];
+    const m=b.lookup[ref.win];return m?m.code+" 胜者":"待定";
+  }
+  function qualifierReady(s,b,e){
+    const places=b.finalists.map(ref=>slotState(s,e,ref,b));
+    return places.every(x=>x!==null)&&places.filter(x=>x!==EMPTY).length>=2;
+  }
+  function resultText(s,m,r){
+    const result=outcome(r);
+    if(!result)return "";
+    if(!result.administrative)return result.wins.join("∶")+"　"+r.games.map(g=>g.join("∶")).join("、");
+    if(result.winner===null)return "双方弃权，本场无胜者";
+    return label(s,m.e,r.missing[0])+" 弃权，"+label(s,m.e,r.sides[result.winner])+(m.final?" 不战获胜":" 不战晋级");
+  }
+  function clearRanking(s,e){Object.assign(s.events[e],{lot:null,lotAt:null,ruling:null});}
+  function formatTime(minutes){
+    const t=Math.round(minutes),day=Math.floor(t/1440);
+    return (day?"+"+day+"天 ":"")+pad(Math.floor((t%1440)/60))+":"+pad(t%60);
+  }
+  function planned(s){
+    const bs=Object.fromEntries(ids.map(e=>[e,bracket(s,e)]));
+    const all=ids.flatMap(e=>bs[e].list.filter(m=>!vacancy(s,m,bs[e]))), days=[];
+    for(let d=0;d<4;d++){
+      const settings=s.days[d],[h,min]=settings.start.split(":").map(Number), start=h*60+min;
+      const courtTimes=Array(settings.courts).fill(start), busy=new Map(),ends=new Map();
+      let singlesEnd=start, hasSingles=false;
+      const rows=all.filter(m=>m.day===d);
+      if(d===3)rows.sort((a,b)=>Number(a.e==="xd")-Number(b.e==="xd")||a.index-b.index||ids.indexOf(a.e)-ids.indexOf(b.e));
+      const result=[];
+      for(const m of rows){
+        const actual=sides(s,m), keys=new Set();
+        let earliest=start;
+        for(const [i,ref] of m.refs.entries()){
+          if(ref.win&&ends.has(ref.win))earliest=Math.max(earliest,ends.get(ref.win)+settings.rest);
+          keys.add(m.e+"|"+(ref.win||"s"+ref.slot));
+          for(const id of members(s,m.e,actual[i]))keys.add("person|"+id);
+        }
+        if(d===3&&m.e==="xd"&&hasSingles)earliest=Math.max(earliest,singlesEnd+settings.rest);
+        for(const key of keys)earliest=Math.max(earliest,busy.get(key)||start);
+        const starts=courtTimes.map(t=>Math.max(t,earliest));
+        if(s.records[m.id]?.method==="absence"){
+          result.push({...m,time:earliest,end:earliest,court:null});continue;
+        }
+        const t=Math.min(...starts);
+        const court=starts.findIndex(x=>x===t);
+        const end=t+settings.minutes;
+        courtTimes[court]=end;ends.set(m.id,end);
+        for(const key of keys)busy.set(key,end+settings.rest);
+        if(d===3&&m.e!=="xd"){hasSingles=true;singlesEnd=Math.max(singlesEnd,end);}
+        result.push({...m,time:t,end,court:court+1});
+      }
+      days.push(result.sort((a,b)=>a.time-b.time||a.court-b.court));
+    }
+    return {bs,days,all:days.flat(),lookup:Object.fromEntries(days.flat().map(m=>[m.id,m]))};
+  }
+  function startIssue(s,m,court,plan){
+    if(!m)return "场次不存在。";
+    if(s.holds[m.id])return "本场正在等人，请先恢复叫场。";
+    if(s.records[m.id])return "该场已开赛或已结束。";
+    if(!Number.isInteger(court)||court<1||court>s.days[m.day].courts)return "请选择有效场地。";
+    const side=sides(s,m);
+    if(!side.every(Boolean)||(m.final&&!qualifierReady(s,plan.bs[m.e],m.e)))return "请先完成抽签及本项目的晋级场次。";
+    const players=side.flatMap(x=>members(s,m.e,x));
+    for(const [id,rec] of Object.entries(s.records)){
+      if(rec.status!=="live")continue;
+      const other=plan.lookup[id];
+      if(!other)continue;
+      if(other.day===m.day&&rec.court===court)return court+" 号场正在比赛。";
+      const overlap=rec.sides.flatMap(x=>members(s,other.e,x)).find(p=>players.includes(p));
+      if(overlap)return person(s,overlap)+" 正在 "+other.code+" 比赛。";
+    }
+    return "";
+  }
+  function restRemaining(s,m,plan,when=Date.now()){
+    const players=sides(s,m).flatMap(x=>members(s,m.e,x));
+    let until=0;
+    for(const [id,rec] of Object.entries(s.records)){
+      const other=plan.lookup[id];
+      if(rec.status!=="done"||rec.method==="absence"||other?.day!==m.day)continue;
+      if(rec.sides.flatMap(x=>members(s,other.e,x)).some(p=>players.includes(p))){
+        until=Math.max(until,Date.parse(rec.ended)+s.days[m.day].rest*60000);
+      }
+    }
+    return Math.max(0,Math.ceil((until-when)/60000));
+  }
+  function dependents(s,match,plan){
+    const touched=new Set([match.id]),used=[];
+    for(const m of plan.bs[match.e].list){
+      if(m.refs.some(r=>touched.has(r.win))){touched.add(m.id);if(s.records[m.id]||s.holds[m.id])used.push(m.code);}
+    }
+    return used;
+  }
+  function standings(s,e){
+    if(!s.events[e].legacyFinal)return knockoutStandings(s,e);
+    const b=bracket(s,e),places=b.finalists.map(r=>slotState(s,e,r,b));
+    const entrants=places.filter(x=>x&&x!==EMPTY),settled=!!s.events[e].order&&places.every(x=>x!==null);
+    const stats=Object.fromEntries(entrants.map(id=>[id,{id,played:0,w:0,g:0,p:0}]));
+    const finals=b.list.filter(m=>m.final&&!vacancy(s,m,b));
+    const direct=new Map();let played=0,exceptional=false,tie=false;
+    for(const m of finals){
+      const r=s.records[m.id],res=outcome(r);if(!res)continue;
+      played++;
+      if(res.administrative){exceptional=true;continue;}
+      const [a,c]=r.sides;if(!stats[a]||!stats[c])continue;
+      direct.set([a,c].sort().join("|"),r.sides[res.winner]);
+      [a,c].forEach((x,i)=>{const v=stats[x];v.played++;v.w+=Number(i===res.winner);v.g+=res.wins[i]-res.wins[1-i];v.p+=res.points[i]-res.points[1-i];});
+    }
+    function rank(group,level){
+      if(group.length<2)return group;
+      if(group.length===2&&level>0){
+        const win=direct.get(group.map(x=>x.id).sort().join("|"));
+        return [...group].sort((a,b)=>Number(b.id===win)-Number(a.id===win));
+      }
+      if(level===3){
+        const lots=s.events[e].lot;
+        if(!lots){tie=true;return group;}
+        return [...group].sort((a,b)=>lots.indexOf(a.id)-lots.indexOf(b.id));
+      }
+      const k=["w","g","p"][level],buckets=[...new Set(group.map(row=>row[k]))].sort((a,b)=>b-a);
+      return buckets.flatMap(n=>rank(group.filter(x=>x[k]===n),level+1));
+    }
+    const total=finals.length,complete=settled&&played===total;
+    const review=complete&&(exceptional||entrants.length<2);
+    let rows=Object.values(stats);
+    rows=complete&&!review?rank(rows,0):rows.sort((a,b)=>b.w-a.w||b.g-a.g||b.p-a.p);
+    const ruling=s.events[e].ruling,closed=complete&&(review?!!ruling:!tie);
+    const medals=closed?(review?ruling.medals:[0,1,2].map(i=>rows[i]?.id??null)):[null,null,null];
+    return {rows,played,total,tie,closed,review,exceptional,medals};
+  }
+  function knockoutStandings(s,e){
+    const b=bracket(s,e),places=b.finalists.map(ref=>slotState(s,e,ref,b));
+    const entrants=places.filter(x=>x&&x!==EMPTY),settled=!!s.events[e].order&&places.every(x=>x!==null);
+    const finals=b.list.filter(m=>m.final&&!vacancy(s,m,b));
+    const rows=entrants.map(id=>({id,w:0,g:0,p:0}));
+    let played=0,exceptional=false;
+    for(const m of finals){
+      const rec=s.records[m.id],result=outcome(rec);if(!result)continue;
+      played++;if(result.administrative){exceptional=true;continue;}
+      rec.sides.forEach((id,i)=>{const row=rows.find(x=>x.id===id);if(row){row.w+=Number(i===result.winner);row.g+=result.wins[i]-result.wins[1-i];row.p+=result.points[i]-result.points[1-i];}});
+    }
+    const complete=settled&&played===finals.length;
+    const review=complete&&(exceptional||entrants.length<2);
+    const ruling=s.events[e].ruling,closed=complete&&(review?!!ruling:true);
+    let medals=[null,null,null];
+    if(closed&&review)medals=ruling.medals;
+    else if(closed){
+      const final=s.records[e+"-F-1"],result=outcome(final);
+      const semi=s.records[e+"-S-1"],sr=outcome(semi);
+      if(result)medals=[final.sides[result.winner],final.sides[1-result.winner],sr?semi.sides[1-sr.winner]:null];
+    }
+    return {rows,played,total:finals.length,tie:false,closed,review,exceptional,medals};
+  }
+  function validate(s){
+    const assert=(v,msg="备份结构无效。")=>{if(!v)throw Error(msg);};
+    const validId=x=>typeof x==="string"&&/^[a-zA-Z0-9-]{1,80}$/.test(x);
+    const string=x=>typeof x==="string"&&x.trim().length>0&&x.length<=80;
+    const uniq=a=>new Set(a).size===a.length;
+    const date=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));
+    const int=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+    if(s?.format===1&&s.events){
+      for(const e of ids){if(s.events[e])Object.assign(s.events[e],{absent:[],paused:false,ruling:null});}
+      s.holds={};s.format=2;
+    }
+    if(s?.format===2&&s.events){
+      for(const e of ids){
+        const v=s.events[e];
+        if(v&&!Object.hasOwn(v,"legacyFinal")){
+          v.legacyFinal=Object.keys(s.records||{}).some(id=>id.startsWith(e+"-F-"));
+          v.finalDraw=null;v.finalDrawAt=null;
+        }
+      }
+    }
+    assert(s&&s.format===2&&s.holds&&typeof s.holds==="object"&&!Array.isArray(s.holds)&&validId(s.revision)&&s.events&&s.records&&typeof s.records==="object"&&!Array.isArray(s.records));
+    assert(Array.isArray(s.people)&&Array.isArray(s.pairs)&&Array.isArray(s.days)&&s.days.length===4&&int(s.pairTarget,0,500));
+    assert(s.people.every(p=>p&&validId(p.id)&&string(p.name)&&["M","F"].includes(p.sex)&&Array.isArray(p.entries)&&uniq(p.entries)&&p.entries.every(e=>ids.includes(e)&&allowed(e,p.sex)))&&uniq(s.people.map(p=>p.id)));
+    assert(s.pairs.every(p=>p&&validId(p.id)&&s.people.some(x=>x.id===p.m&&x.sex==="M"&&x.entries.includes("xd"))&&s.people.some(x=>x.id===p.f&&x.sex==="F"&&x.entries.includes("xd")))&&uniq(s.pairs.map(p=>p.id))&&uniq(s.pairs.flatMap(p=>[p.m,p.f]))&&s.pairs.length<=s.pairTarget);
+    assert(s.days.every(d=>d&&/^([01]\d|2[0-3]):[0-5]\d$/.test(d.start)&&int(d.courts,1,16)&&int(d.minutes,1,240)&&int(d.rest,0,180)));
+    for(const e of ids){
+      const v=s.events[e], en=entrants(s,e);
+      assert(typeof v.legacyFinal==="boolean"&&(v.finalDraw===null||Array.isArray(v.finalDraw)));
+      if(v.finalDraw!==null){
+        const b=bracket(s,e),places=b.finalists.map(ref=>resolve(s,e,ref,b)).filter(Boolean);
+        assert(v.finalDraw.length===3&&uniq(v.finalDraw)&&v.finalDraw.every(id=>places.includes(id))&&date(v.finalDrawAt),"周五抽签与晋级名单不一致。");
+      }
+      assert(v&&string(v.name)&&int(v.day,0,2)&&typeof v.auto==="boolean"&&Array.isArray(v.pool)&&uniq(v.pool)&&v.pool.every(x=>en.includes(x)));
+      assert(Array.isArray(v.absent)&&uniq(v.absent)&&v.absent.every(x=>en.includes(x)&&!v.pool.includes(x))&&typeof v.paused==="boolean");
+      assert(v.order===null||(!v.paused&&Array.isArray(v.order)&&v.order.length===v.pool.length&&v.order.length>=2&&uniq(v.order)&&v.order.every(x=>v.pool.includes(x))&&date(v.drawnAt)));
+    }
+    const plan=planned(s);
+    const livePeople=new Set(),liveCourts=new Set();
+    for(const [id,r] of Object.entries(s.records)){
+      const m=plan.lookup[id];
+      assert(m&&r&&["live","done"].includes(r.status)&&Array.isArray(r.sides)&&r.sides.length===2&&r.sides.every(Boolean));
+      assert(m.refs.every((ref,i)=>resolve(s,m.e,ref)===r.sides[i])&&(!m.final||qualifierReady(s,plan.bs[m.e],m.e)),"赛果与晋级关系不一致。");
+      if(r.method==="absence"){
+        assert(r.status==="done"&&r.court===null&&r.started===null&&date(r.ended)&&Array.isArray(r.games)&&!r.games.length&&Array.isArray(r.missing)&&r.missing.length>=1&&r.missing.length<=2&&uniq(r.missing)&&r.missing.every(x=>r.sides.includes(x)),"缺席处理记录无效。");
+        continue;
+      }
+      assert(!r.method&&date(r.started)&&int(r.court,1,16));
+      if(r.status==="done"){assert(score(r.games)&&date(r.ended),"备份中存在无效终局比分。");}
+      else{
+        assert(r.court<=s.days[m.day].courts,"当前正在使用的场地不能移除。");
+        const courtKey=m.day+"|"+r.court;assert(!liveCourts.has(courtKey));liveCourts.add(courtKey);
+        for(const p of r.sides.flatMap(x=>members(s,m.e,x))){assert(!livePeople.has(p));livePeople.add(p);}
+        assert(Array.isArray(r.games)&&r.games.length<=3&&r.games.every(g=>Array.isArray(g)&&g.length===2&&g.every(x=>x===null||int(x,0,16))));
+      }
+    }
+    for(const [id,hold] of Object.entries(s.holds)){
+      const m=plan.lookup[id],teams=m?sides(s,m):[];
+      assert(m&&!s.records[id]&&teams.every(Boolean)&&hold&&date(hold.at)&&Array.isArray(hold.missing)&&hold.missing.length>=1&&hold.missing.length<=2&&uniq(hold.missing)&&hold.missing.every(x=>teams.includes(x)),"暂缓场次与当前签位不符。");
+    }
+    for(const e of ids){
+      const v=s.events[e];
+      if(v.ruling!==null){
+        const r=v.ruling;
+        assert(r&&Array.isArray(r.medals)&&r.medals.length===3&&string(r.reason)&&date(r.at));
+        const finalists=plan.bs[e].finalists.map(ref=>resolve(s,e,ref,plan.bs[e])).filter(Boolean);
+        assert(uniq(r.medals.filter(Boolean))&&r.medals.every(x=>x===null||finalists.includes(x))&&standings(s,e).review,"名次裁定与决赛状态不符。");
+      }
+      if(v.lot!==null){
+        const finals=plan.bs[e].finalists.map(r=>resolve(s,e,r));
+        assert(Array.isArray(v.lot)&&v.lot.length===3&&uniq(v.lot)&&v.lot.every(id=>finals.includes(id))&&date(v.lotAt));
+        const without={...s,events:{...s.events,[e]:{...v,lot:null}}};
+        assert(standings(without,e).tie,"定序抽签与循环赛成绩不一致。");
+      }
+    }
+    return s;
+  }
+  return {ids,weekdays,pad,uid,now,initial,allowed,entrants,required,available,expected,autoReady,members,person,label,shuffle,performDraw,cleanPools,legalGame,score,outcome,resultText,clearRanking,bracket,resolve,vacancy,sides,fallback,qualifierReady,formatTime,planned,startIssue,restRemaining,dependents,standings,validate};
+})();
+</script><script>(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon=id=>`<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
+const attrs=a=>Object.entries(a).map(([k,v])=>` data-${k}="${esc(v)}"`).join("");
+const btn=(action,html,data={},cls="secondary",disabled=false)=>`<button type="button" class="${cls}" data-action="${action}"${attrs(data)}${disabled?" disabled":""}>${html}</button>`;
+const key="club-badminton.desk.25.v1";
+let state=T.initial(), savedRev=null, storageOk=true, warning="", plan, lastReveal=null, editor=null;
+const ui={view:"draw",day:0,event:"ms",filter:"all"};
+const names={draw:"现场抽签",bracket:"对阵图",schedule:"赛程与记分",roster:"名单与配对",rank:"成绩榜"};
+const subheads={draw:"把到场选手或完整组合拖入签池。人数未齐，也能按现场名单开签。",bracket:"按项目查看抽签对阵、晋级路径和周五决赛。",schedule:"按场地叫人，记录每局比分并查看下一场对手。",roster:"在名单中维护报名项目，混双由选手自由搭配。",rank:"查看决赛成绩、奖牌归属和现场裁定。"};
+let raw;
+try{raw=localStorage.getItem(key);if(raw){state=T.validate(JSON.parse(raw));savedRev=state.revision;}}
+catch(error){storageOk=false;warning=raw?"本机旧数据未能读取。当前仅临时保存，可用有效备份恢复。":"当前浏览器仅临时保存，请导出备份。";}
+function note(msg){$("toast").textContent=msg;clearTimeout(note.timer);note.timer=setTimeout(()=>$("toast").textContent="",3500);}
+function closeBox(){if($("dialog").open)$("dialog").close();editor=null;}
+function box(title,body,context={}){editor={...context,baseRev:state.revision};$("dialogTitle").textContent=title;$("dialogBody").innerHTML=body;$("dialogError").textContent="";if(!$("dialog").open)$("dialog").showModal();}
+function errorText(msg){if($("dialog").open)$("dialogError").textContent=msg;else note(msg);}
+function commit(action){
+  if(editor&&$("dialog").open&&editor.baseRev!==state.revision)throw Error("数据已更新，请关闭并重新打开此项。");
+  const fresh=JSON.parse(JSON.stringify(state));action(fresh);fresh.revision=T.uid();T.validate(fresh);
+  if(storageOk){
+    let current;
+    try{current=localStorage.getItem(key);}catch{storageOk=false;warning="浏览器无法保存，当前更改仅在本页，请导出备份。";}
+    if(storageOk&&current!==undefined){
+      if((current?JSON.parse(current).revision:null)!==savedRev){if(current){state=T.validate(JSON.parse(current));savedRev=state.revision;}else{state=T.initial();savedRev=null;}closeBox();render();throw Error("其他窗口已更新数据，请根据最新内容重试。");}
+      try{localStorage.setItem(key,JSON.stringify(fresh));savedRev=fresh.revision;}
+      catch{storageOk=false;warning="浏览器写入失败，更改仍在本页，请导出备份。";}
+    }
+  }
+  state=fresh;render();
+}
+window.addEventListener("storage",ev=>{if(ev.key!==key||!storageOk)return;try{const latest=localStorage.getItem(key);if(latest&&JSON.parse(latest).revision===savedRev)return;state=latest?T.validate(JSON.parse(latest)):T.initial();savedRev=latest?state.revision:null;closeBox();render();note("已同步当前浏览器其他窗口的更新。");}catch{note("另一个窗口的数据无法读取。");}});
+let pendingEdit=false;
+function runEdit(task){
+  if(pendingEdit){note("正在保存上一项操作。");return;}
+  pendingEdit=true;document.documentElement.dataset.saving="true";
+  const unlock=()=>{pendingEdit=false;delete document.documentElement.dataset.saving;};
+  const revision=state.revision;
+  const apply=()=>{
+    if(state.revision!==revision){errorText("赛事数据刚刚更新，请核对后重试。");return;}
+    try{task();}catch(error){errorText(error.message||"操作未完成，请重试。");}
+  };
+  if(storageOk&&navigator.locks?.request){
+    navigator.locks.request(key,{mode:"exclusive"},apply).catch(apply).finally(unlock);
+  }else{try{apply();}finally{unlock();}}
+}
+function finishEdit(fn,msg){commit(fn);closeBox();if(msg)note(msg);}
+function dayEvents(d){return T.ids.filter(e=>state.events[e].day===d);}
+function dayName(d){if(d===3){const n=new Set(plan.days[3].map(m=>m.e)).size;return ["暂无决赛","一项决赛","两项决赛","三项决赛"][n];}return dayEvents(d).map(e=>state.events[e].name).join(" / ")||"暂无项目";}
+function stageName(m){return m.final?(state.events[m.e].legacyFinal?"旧版循环赛":m.stage==="S"?"三进二":"冠亚军决赛"):m.qual?"三强晋级赛":m.stage==="R1"?"首轮淘汰":"晋级预赛";}
+function head(){return `<div class="pageHead"><div><h1>${names[ui.view]}</h1><p>${subheads[ui.view]}</p></div><div class="metrics"><div class="metric"><b>${state.people.length}</b>报名选手</div><div class="metric"><b>${state.pairs.length} / ${state.pairTarget}</b>已组混双</div><div class="metric"><b>${plan.all.length}</b>预排场次</div></div></div>`;}
+function daysNav(){return `<div class="days" role="group" aria-label="比赛日">${T.weekdays.map((d,i)=>`<button class="day ${ui.day===i?"sel":""}" data-action="day" data-day="${i}" aria-pressed="${ui.day===i}"><strong>${d}</strong><span>${esc(dayName(i))}<small>${plan.days[i].length} 场 · ${state.days[i].courts} 片场地</small></span></button>`).join("")}</div>`;}
+function fixtureName(m){return m.refs.map(r=>esc(T.fallback(state,plan.bs[m.e],m.e,r))).join('<span class="vs">VS</span>');}
+function currentStatus(m){
+  const r=state.records[m.id];
+  if(r)return r.method==="absence"?["done","弃权已记录"]:r.status==="live"?["live","比赛中"]:["done","已完赛"];
+  if(state.holds[m.id])return ["held","暂缓等人"];
+  if(!state.events[m.e].order)return ["wait","待抽签"];
+  if(!T.sides(state,m).every(Boolean)||(m.final&&!T.qualifierReady(state,plan.bs[m.e],m.e)))return ["wait","待晋级"];
+  for(let c=1;c<=state.days[m.day].courts;c++)if(!T.startIssue(state,m,c,plan))return ["ready","可叫场"];
+  return ["wait","等待空场或选手"];
+}
+function render(){
+  plan=T.planned(state);
+  $("nav").innerHTML=Object.entries(names).map(([v,n])=>`<button data-action="nav" data-view="${v}" class="navBtn ${v===ui.view?"sel":""}" aria-pressed="${v===ui.view}">${n}</button>`).join("");
+  const renderView={draw:drawPage,bracket:bracketPage,schedule:schedulePage,roster:rosterPage,rank:rankPage};
+  $("main").innerHTML=head()+renderView[ui.view]();
+  $("persistence").textContent=warning||(savedRev?"已在当前浏览器保存。":"数据保存在当前浏览器。")+" 换设备时可在“赛事设置”导出、恢复备份。";
+  $("persistence").className="wrap"+(warning?" warn":"");
+}
+function card(e,id,inPool){
+  const name=T.label(state,e,id),action=inPool?"out":"in";
+  return `<div class="personCard" draggable="true" data-entry="${esc(id)}" data-event="${e}" data-source="${inPool?"pool":"deck"}"><span class="handle" aria-hidden="true"></span><span class="label">${esc(name)}</span><button type="button" aria-label="${esc((inPool?"移出":"加入")+"签池 "+name)}" data-action="${action}" data-id="${esc(id)}" data-e="${e}">${inPool?"×":"+"}</button></div>`;
+}
+function countFormat(e,n){
+  const u=e==="xd"?"对":"人";
+  if(n<2)return "少于 2 "+u+"，可等人或暂缓本项目";
+  if(n===2)return "两强直接进入周五，打 1 场决赛，季军席位空缺";
+  if(n===3)return "直接进入周五三强抽签，共 2 场";
+  return "预赛 "+(n-3)+" 场取三强，周五抽签后打 2 场";
+}
+function drawPage(){
+  const events=dayEvents(ui.day);
+  if(!events.includes(ui.event)&&events.length)ui.event=events[0];
+  if(!events.length)return daysNav()+`<div class="panel"><h2>${ui.day===3?"周五按各项目晋级结果排赛":"当天尚未安排预赛"}</h2><p class="hint">可在赛程中查看对阵和晋级情况。</p>${btn("nav","查看赛程",{view:"schedule"})}</div>`;
+  const e=ui.event,v=state.events[e],b=plan.bs[e],all=T.entrants(state,e),available=T.available(state,e),need=T.required(state,e),count=v.pool.length,unit=e==="xd"?"对":"人";
+  const tabs=events.length>1?`<div class="toolsRow">${events.map(id=>btn("event",esc(state.events[id].name),{e:id},"chipBtn "+(id===e?"sel":""))).join("")}</div>`:"";
+  if(v.paused)return daysNav()+tabs+`<div class="panel"><h2>${esc(v.name)}暂缓</h2><p class="hint">当前已登记到场 ${count} ${unit}。本项目暂不占用场地，已登记的名单保留。</p><div class="toolsRow">${btn("resumeEvent","恢复签到",{e},"primary")}${btn("scheduleDay","查看其他场次",{day:ui.day})}</div></div>`;
+  if(v.order){
+    const groups=[...new Set(b.list.filter(m=>!m.final).map(m=>m.stage))],outside=all.filter(id=>!v.order.includes(id));
+    return daysNav()+tabs+`<div class="drawResult ${lastReveal===e?"reveal":""}"><div class="banner"><div><h2>${esc(v.name)}抽签结果</h2><p>实际入签 ${v.order.length} ${unit} · ${esc(localTime(v.drawnAt))}</p></div>${btn("scheduleDay","进入赛程 "+icon("arrow"),{day:groups.length?ui.day:3},"limeBtn")}</div><div class="resultBody"><div class="stages">${groups.map(stage=>`<div class="stage"><h4>${stage==="Q"?"三强晋级赛":stage==="R1"?"首轮对阵":"晋级预赛"}</h4>${b.list.filter(x=>x.stage===stage).map(m=>`<p><b>${m.code}</b>${T.vacancy(state,m,b)?" · 空签免赛":""}<br>${fixtureName(m)}</p>`).join("")}</div>`).join("")}<div class="stage"><h4>周五决赛席位</h4>${b.finalists.map((r,i)=>`<p>${"ABC"[i]} 位 · ${esc(T.fallback(state,b,e,r))}</p>`).join("")}${b.byes.length?`<h4 class="inset">首轮轮空</h4><p>${b.byes.map(r=>esc(T.fallback(state,b,e,r))).join("、")}</p>`:""}</div></div><details class="inset"><summary>查看签位与未入签名单</summary><div class="rosterDeck">${v.order.map((id,i)=>`<div class="stage"><b>${T.pad(i+1)}</b>　${esc(T.label(state,e,id))}</div>`).join("")}</div><p class="smallNote">未入签　${outside.map(id=>esc(T.label(state,e,id))+(v.absent.includes(id)?"（缺席）":"")).join("、")||"无"}${e==="xd"&&need>all.length?`。另有 ${need-all.length} 个计划组合未组成`:""}</p></details><div class="toolsRow">${btn("redraw","返回签池调整到场名单",{e},"minor",b.list.some(m=>state.records[m.id]))}</div><p class="smallNote">项目开赛前可调整并重新抽签。已有比赛记录时，在具体场次处理未到人员。</p></div></div>`;
+  }
+  const left=available.filter(x=>!v.pool.includes(x));
+  return daysNav()+tabs+`<div class="drawLayout"><section class="panel deckTarget" data-zone="deck"><div class="panelHead"><h3>${icon("teamIcon")}待入池${e==="xd"?"组合":"选手"} <span class="total">${left.length}</span></h3>${btn("attendance","到场管理",{e},"minor")}</div><p class="hint">${e==="xd"?"两名搭档均到场后，拖入整对或点 ＋。":"到场后拖入卡片，或点 ＋ 加入签池。"}</p><div class="rosterDeck">${left.map(id=>card(e,id,false)).join("")}</div>${!all.length?`<div class="empty">${e==="xd"?"先到名单页为到场选手配对。":"请先添加本项目选手。"}</div>`:""}<p class="rosterFoot">${e==="xd"?"计划 "+need+" 对，已配 "+all.length+" 对":"报名 "+need+" 人"} · 已标缺席 ${v.absent.length} ${unit}</p><div class="toolsRow">${btn("nav",e==="xd"?"编辑组合 / 更换搭档":"编辑报名名单",{view:"roster"},"textBtn")}${btn("pauseEvent","暂缓本项目",{e},"textBtn")}</div></section>
+  <section class="pool"><div class="poolTop"><div><h2>${esc(v.name)}抽签池</h2><p>已到场并入池</p></div><div class="poolCount"><b>${T.pad(count)}</b> ${unit}</div></div>
+  <div class="drop" data-zone="pool" aria-label="抽签池，拖放卡片至此">${count?`<div class="rosterDeck">${v.pool.map(id=>card(e,id,true)).join("")}</div>`:`<div class="dropEmpty">${icon("tickets")}<b>把到场${e==="xd"?"组合":"选手"}拖到这里</b><small>未入池者不占本次签位</small></div>`}</div>
+  <div class="poolBottom"><label class="switch"><input id="autoDraw" type="checkbox" ${v.auto?"checked":""} data-e="${e}">应到齐后自动抽签</label><div class="actions">${btn("fill","全部到场入池",{e},"ghostBtn",left.length===0)}${btn("draw",icon("drawIcon")+(count?" 按实到 "+count+" "+unit+"开签":" 按实到名单开签"),{e},"limeBtn",count<2)}</div></div><div class="bar"><i style="width:${T.expected(state,e)?Math.min(100,100*count/T.expected(state,e)):0}%"></i></div></section></div>
+  <div class="guideStrip"><div><b>按当前入池名单</b>${countFormat(e,count)}</div><div><b>未到怎么办</b>可标缺席，也可直接留在池外。开签前可继续补人。</div></div>`;
+}
+function localTime(iso){if(!iso)return "";return new Date(iso).toLocaleString("zh-CN",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});}
+function bracketMatch(m){
+  const rec=state.records[m.id],result=T.outcome(rec),status=currentStatus(m),vacant=T.vacancy(state,m,plan.bs[m.e]);
+  const line=m.refs.map((ref,i)=>{
+    const name=T.fallback(state,plan.bs[m.e],m.e,ref);
+    const won=result?.winner===i;
+    const scores=rec?.games?.map(g=>g[i]??"–").join(" · ")||"";
+    return `<div class="bracketSide ${won?"winner":""}"><span>${esc(name)}</span><b>${esc(scores)}</b></div>`;
+  }).join("");
+  const scheduled=plan.lookup[m.id];
+  const place=rec?.method==="absence"?"未占场地":scheduled?`${T.formatTime(scheduled.time)} · ${rec?.court||scheduled.court} 号场`:"待安排";
+  return `<article class="bracketMatch"><div class="bracketMeta"><b>${m.code} · ${stageName(m)}</b><span>${vacant?"空位免赛":status[1]}</span></div>${line}<div class="bracketFoot">${vacant?"晋级路径保留":place}${rec?.status==="done"?" · "+esc(T.resultText(state,m,rec)):""}${state.holds[m.id]?" · 等候 "+state.holds[m.id].missing.map(x=>esc(T.label(state,m.e,x))).join("、"):""}</div></article>`;
+}
+function bracketTree(e,ref,b){
+  if(!ref.win)return `<div class="bracketLeaf">${esc(T.fallback(state,b,e,ref))}</div>`;
+  const m=b.lookup[ref.win];
+  return `<div class="bracketTree"><div class="bracketChildren">${m.refs.map(x=>bracketTree(e,x,b)).join("")}</div><div class="bracketJoin"></div>${bracketMatch(m)}</div>`;
+}
+function bracketContent(e){
+  const v=state.events[e],b=plan.bs[e],r=T.standings(state,e);
+  if(v.paused)return '<div class="panel"><p>本项目暂缓，恢复签到后可生成对阵图。</p></div>';
+  if(!v.order)return '<div class="panel"><p>本项目还未抽签，请先将到场选手或组合加入签池并开签。</p></div>';
+  const finals=b.list.filter(m=>m.final&&!T.vacancy(state,m,b));
+  const qualified=b.finalists.map(ref=>T.resolve(state,e,ref,b)).filter(Boolean);
+  const drawControl=!v.legacyFinal&&b.finalists.length===3
+    ?v.finalDraw?'<p class="infoBar">周五抽签结果 · 轮空直进决赛：'+esc(T.label(state,e,v.finalDraw[2]))+'</p>'+btn("resetFridayDraw","重新抽周五签",{e},"minor",b.list.some(m=>m.final&&(state.records[m.id]||state.holds[m.id])))
+    :qualified.length===2&&T.qualifierReady(state,b,e)?'<p class="infoBar">仅两方晋级，直接进行冠亚军决赛，季军空缺。</p>'
+    :btn("fridayDraw","三强现场抽签",{e},"primary",qualified.length!==3||!T.qualifierReady(state,b,e))
+    :"";
+  const trees=b.finalists.map((ref,i)=>`<div class="bracketPath"><h4>决赛席位 ${"ABC"[i]}</h4>${bracketTree(e,ref,b)}</div>`).join("");
+  return `<div class="bracketSection"><div class="sectionHead"><div><h2>预赛晋级路径</h2><p class="hint">方框中的胜方进入下方比赛；直接晋级的选手显示在决赛席位下。左右滑动查看完整路径。</p></div></div><div class="bracketPaths">${trees}</div></div><div class="bracketSection"><div class="sectionHead"><div><h2>周五决赛</h2><p class="hint">${b.finalists.length===2?"两方争夺冠亚军":"三强抽签，一方轮空，另外两方争夺决赛席位"}。预计时间以现场叫场为准。</p></div></div>${drawControl}<div class="bracketFinals">${finals.map(bracketMatch).join("")||'<p class="empty">等待确认晋级席位。</p>'}</div><div class="bracketPodium">${["冠军","亚军","季军"].map((name,i)=>`<div><span>${name}</span><b>${r.closed?(r.medals[i]?esc(T.label(state,e,r.medals[i])):"空缺"):"待定"}</b></div>`).join("")}</div>${r.review&&!r.closed?'<p class="hint">决赛涉及弃权，请在成绩榜由裁判确认名次。</p>':""}</div>`;
+}
+function bracketPage(){
+  const e=ui.event;
+  return `<div class="sectionHead"><div class="controls">${T.ids.map(id=>btn("event",esc(state.events[id].name),{e:id},"chipBtn "+(id===e?"sel":""))).join("")}</div>${btn("printBracket",icon("printIcon")+" 打印对阵图")}</div>${bracketContent(e)}`;
+}
+function schedulePage(){
+  const rows=plan.days[ui.day], settings=state.days[ui.day], pending=rows.some(m=>!state.events[m.e].order), filtered=rows.filter(m=>ui.filter==="all"||currentStatus(m)[0]===ui.filter);
+  const courts=Array.from({length:settings.courts},(_,i)=>{
+    const court=i+1;
+    const live=rows.find(m=>state.records[m.id]?.status==="live"&&state.records[m.id].court===court);
+    const upcoming=rows.filter(m=>!state.records[m.id]&&!state.holds[m.id]&&m.court===court);
+    const next=upcoming.find(m=>!T.startIssue(state,m,court,plan))||upcoming[0];
+    return `<div class="courtCard ${live?"live":""}"><div class="spread"><h3>${court} 号场</h3><span class="state ${live?"live":""}">${live?"比赛中":"空闲"}</span></div>${live?`<p><b>${live.code}</b>　${fixtureName(live)}</p>`:""}<p class="muted">下一场　${next?next.code+" · "+fixtureName(next):"暂无"}</p></div>`;
+  });
+  return daysNav()+`<div class="sectionHead"><div><h2>${T.weekdays[ui.day]}场地安排</h2><p class="hint">预计 ${settings.start} 开赛 · 每场 ${settings.minutes} 分钟 · 场间休息 ${settings.rest} 分钟，可在赛事设置调整。${pending?"尚未开签的项目先按预计人数排场，开签后按实到名单更新。":""}</p></div><div class="actions">${btn("printSchedule",icon("printIcon")+" 当日赛程")}${btn("printSheets",icon("printIcon")+" 裁判记分表")}</div></div><div class="courtRow">${courts.join("")}</div>
+  <div class="sectionHead"><h3>场次列表</h3><div class="controls">${[["all","全部"],["ready","可叫场"],["live","比赛中"],["held","暂缓等人"],["done","已结束"]].map(([id,title])=>btn("filter",title,{filter:id},"chipBtn "+(ui.filter===id?"sel":""))).join("")}</div></div><div class="matchList">${filtered.map(matchCard).join("")||'<p class="empty">此筛选下暂无场次。</p>'}</div>`;
+}
+function matchCard(m){
+  const rec=state.records[m.id],hold=state.holds[m.id],status=currentStatus(m),admin=rec?.method==="absence";
+  const result=T.outcome(rec),known=T.sides(state,m).every(Boolean)&&(!m.final||T.qualifierReady(state,plan.bs[m.e],m.e));
+  const controls=[];
+  if(rec)controls.push(btn("match",admin?"查看处理":result?"查看 / 更正":"录入比分",{id:m.id},result?"minor":"primary"));
+  else if(hold)controls.push(btn("resumeMatch","已到，恢复叫场",{id:m.id},"primary"));
+  else if(status[0]==="ready")controls.push(btn("start","叫场开赛",{id:m.id},"primary"));
+  if(known&&(!rec||(rec.status==="live"&&!rec.games.flat().some(x=>x!==null))))controls.push(btn("absence",hold?"处理缺席":"有人未到",{id:m.id},"minor"));
+  return `<article class="matchCard" data-match="${m.id}"><div class="matchInfo">${admin?"免赛":T.formatTime(m.time)}<small>${admin?"未占场地":(rec?"实际":"预排")+" "+(rec?.court||m.court)+" 号场"}</small></div><div><div class="matchSides">${fixtureName(m)}</div><div class="matchMeta">${m.code} · ${esc(state.events[m.e].name)} · ${stageName(m)}${result?'　<span class="resultScore">'+esc(T.resultText(state,m,rec))+"</span>":""}${hold?"　等候 "+hold.missing.map(id=>esc(T.label(state,m.e,id))).join("、"):""}</div></div><div class="matchAct"><span class="state ${status[0]}">${status[1]}</span>${controls.join("")}</div></article>`;
+}
+function rosterPage(){
+  const m=state.people.filter(p=>p.sex==="M").length;
+  return `<div class="twoCols"><section class="panel"><div class="panelHead"><h3>参赛名单 <span class="total">${state.people.length}</span></h3>${btn("person","＋ 添加选手",{},"primary")}</div><p class="hint">${m} 名男选手 · ${state.people.length-m} 名女选手</p><div class="tableWrap"><table class="listTable"><thead><tr><th>选手</th><th>性别</th><th>报名项目</th><th></th></tr></thead><tbody>${state.people.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${p.sex==="M"?"男":"女"}</td><td><div class="tags">${p.entries.map(e=>`<span class="tag">${esc(state.events[e].name)}</span>`).join("")||"—"}</div></td><td>${btn("person","编辑",{id:p.id},"minor")}</td></tr>`).join("")}</tbody></table></div></section>
+  <section class="panel"><div class="panelHead"><h3>${esc(state.events.xd.name)}自由配对</h3><span class="total">${state.pairs.length} / ${state.pairTarget}</span></div><p class="hint">选择已报名本项目的一男一女。每位选手只占一个搭档席位。</p>
+  ${state.events.xd.order?'<p class="infoBar">组合签位已确定，可在抽签页查看。</p>':pairForm()}
+  <div class="inset">${state.pairs.map((p,i)=>`<div class="pairLine"><div><span class="micro">组合 ${T.pad(i+1)}</span><br><b>${esc(T.label(state,"xd",p.id))}</b></div>${state.events.xd.order?"":btn("unpair","解散",{id:p.id},"minor")}</div>`).join("")||'<p class="empty">已确认的组合会显示在这里。</p>'}</div>${btn("toMixed","进入组合签池 "+icon("arrow"),{},"secondary inset")}</section></div>`;
+}
+function pairForm(){
+  const used=new Set(state.pairs.flatMap(p=>[p.m,p.f]));
+  const choices=sex=>`<option value="">请选择</option>`+state.people.filter(p=>p.sex===sex&&p.entries.includes("xd")&&!used.has(p.id)).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
+  if(state.pairs.length>=state.pairTarget)return '<div class="infoBar">组合已配齐，可把整对拖入签池。</div>';
+  return `<div class="forms"><div class="inputRow"><label class="field"><span>男选手</span><select id="pairM">${choices("M")}</select></label><label class="field"><span>女选手</span><select id="pairF">${choices("F")}</select></label></div><div>${btn("pair","确认这一对",{},"primary")}</div></div>`;
+}
+function rankPage(){
+  return `<div class="sectionHead"><h2>周五比赛名次</h2>${btn("printRanks",icon("printIcon")+" 打印成绩单")}</div><div class="ranks">${T.ids.map(rankCard).join("")}</div><div class="infoBar">三强抽签，一方轮空直进决赛；另两方争夺决赛席位，负方获得季军。决赛弃权由裁判确认最终名次。</div>`;
+}
+function rankCard(e){
+  const v=state.events[e],r=T.standings(state,e);
+  const status=v.paused?"项目暂缓":r.closed?"名次已定":r.review?"待裁判确认":r.tie?"待抽签定序":r.played+" / "+r.total+" 场";
+  return `<section class="rankBox"><div class="spread"><h3>${esc(v.name)}</h3><span class="state ${r.closed?"done":""}">${status}</span></div><ol class="podium">${["冠军","亚军","季军"].map((n,i)=>`<li><span>${n}</span><b>${r.closed?(r.medals[i]?esc(T.label(state,e,r.medals[i])):"空缺"):"待定"}</b></li>`).join("")}</ol>
+  <table class="listTable"><thead><tr><th>决赛${e==="xd"?"组合":"选手"}</th><th>胜场</th><th>净胜局</th><th>净胜分</th></tr></thead><tbody>${r.rows.map(x=>`<tr><td>${esc(T.label(state,e,x.id))}</td><td>${x.w}</td><td>${x.g}</td><td>${x.p}</td></tr>`).join("")||'<tr><td colspan="4">等待参赛席位</td></tr>'}</tbody></table>${r.tie?btn("lot","现场抽签定名次",{e},"primary inset"):""}${v.lot?`<p class="smallNote">同分抽签已记录 · ${esc(localTime(v.lotAt))}</p>`:""}${r.exceptional?'<p class="smallNote">统计仅含实际打完的比分，弃权记录另列。</p>':""}${r.review?btn("ruling",v.ruling?"查看 / 更正名次裁定":"裁判确认名次",{e},"secondary inset"):""}${v.ruling?`<p class="smallNote">裁定依据　${esc(v.ruling.reason)}</p>`:""}</section>`;
+}
+
+function attendanceBox(e){
+  const v=state.events[e],registered=T.entrants(state,e);
+  if(v.order||v.paused)throw Error("请先回到开放的签池。");
+  const rows=registered.map(id=>{
+    const stateKey=v.pool.includes(id)?"in":v.absent.includes(id)?"absent":"wait";
+    return `<label class="attendRow"><b>${esc(T.label(state,e,id))}</b><select data-attendee="${esc(id)}" aria-label="${esc(T.label(state,e,id)+" 到场状态")}">${[["wait","待到 / 未入池"],["in","已到 · 入池"],["absent","本项目缺席"]].map(([k,t])=>`<option value="${k}" ${k===stateKey?"selected":""}>${t}</option>`).join("")}</select></label>`;
+  }).join("");
+  box(state.events[e].name+"到场管理",`<p class="hint">${e==="xd"?"两名搭档均到场才计为一对。更换搭档可到“名单与配对”操作。":"只记录本项目的到场情况，同一人的其他项目可单独签到。"}</p><div class="attendanceList">${rows||'<p class="empty">当前还没有完整组合或报名选手。</p>'}</div><p class="smallNote">开启自动抽签且所有应到方均已入池时，保存即开签。仅到两方时须单独确认。</p><div class="formFooter">${btn("close","返回")}${btn("saveAttendance","保存到场名单",{},"primary")}</div>`,{kind:"attendance",e});
+}
+function saveAttendance(){
+  const e=editor.e,fields=[...$("dialogBody").querySelectorAll("[data-attendee]")];
+  const joined=fields.filter(el=>el.value==="in").map(el=>el.dataset.attendee);
+  const absent=fields.filter(el=>el.value==="absent").map(el=>el.dataset.attendee);
+  let drawn=false;
+  finishEdit(s=>{
+    const v=s.events[e];if(v.order||v.paused)throw Error("签池状态已更改。");
+    v.pool=[...v.pool.filter(x=>joined.includes(x)),...joined.filter(x=>!v.pool.includes(x))];v.absent=absent;
+    if(v.auto&&T.autoReady(s,e)){T.performDraw(s,e);drawn=true;lastReveal=e;}
+  });note(drawn?"应到名单已齐，已按实际到场人数自动开签。":"到场名单已保存，可继续等人或按实到名单开签。");
+}
+function actualDrawBox(e){
+  const v=state.events[e],n=v.pool.length,all=T.entrants(state,e),unit=e==="xd"?"对":"人";
+  const out=all.filter(x=>!v.pool.includes(x)),missing=e==="xd"?Math.max(0,state.pairTarget-all.length):0;
+  const list=xs=>xs.map(x=>esc(T.label(state,e,x))+(v.absent.includes(x)?"（缺席）":"")).join("、");
+  box("核对实际到场名单",`<div class="summaryBox"><b>${esc(v.name)} · 实到 ${n} ${unit}</b><br>${countFormat(e,n)}。</div><p><b>本次入签</b>　${list(v.pool)}</p><p><b>本次未入签</b>　${list(out)||"无"}${missing?`。另有 ${missing} 个计划组合尚未组成`:""}</p><p class="smallNote">${n===2?"确认后两方周五直接争冠亚军。也可返回签池等人。":"只用上列实际入签人员生成对阵和轮空。开赛前仍可返回签池调整。"}</p><div class="formFooter">${btn("close","返回等人")}${btn("actualDraw",n===2?"确认两强决赛":"确认按 "+n+" "+unit+"开签",{},"primary")}</div>`,{kind:"actualDraw",e});
+}
+function absenceBox(id){
+  const m=plan.lookup[id],r=state.records[id],hold=state.holds[id],sides=T.sides(state,m);
+  if(!sides.every(Boolean)||m.final&&!T.qualifierReady(state,plan.bs[m.e],m.e))throw Error("等待本场参赛方确定。");
+  if(r&&(r.status!=="live"||r.games.flat().some(x=>x!==null)))throw Error("本场已有实打比分或赛果，不能作为赛前未到处理。");
+  const selected=hold?(hold.missing.length===2?"both":String(sides.indexOf(hold.missing[0]))):"";
+  box("处理本场未到",`<div class="summaryBox"><b>${m.code}　${esc(state.events[m.e].name)}</b><br>${fixtureName(m)}</div><label class="field"><span>哪一方未到</span><select id="missingChoice"><option value="">请选择</option>${[["0",T.label(state,m.e,sides[0])],["1",T.label(state,m.e,sides[1])],["both","双方都未到"]].map(([v,t])=>`<option value="${v}" ${v===selected?"selected":""}>${esc(t)}</option>`).join("")}</select></label><p class="hint"><b>暂缓等人</b>会释放场地。人员到齐后可恢复叫场。</p><p class="hint"><b>确认弃权</b>由裁判决定。预赛单方弃权时对手晋级，双方弃权时保留空位。决赛出现弃权时，成绩榜会请裁判确认奖牌归属。</p><div class="formFooter">${btn("walkover","确认弃权…",{},"danger")}${btn("saveHold","暂缓本场，继续其他场",{},"primary")}</div>`,{kind:"absence",id});
+}
+function decideAbsence(finalize){
+  const m=plan.lookup[editor.id],selection=$("missingChoice").value;
+  if(!["0","1","both"].includes(selection))throw Error("请选择未到的一方，或选择双方都未到。");
+  const sides=T.sides(state,m),missing=selection==="both"?sides.slice():[sides[Number(selection)]];
+  if(finalize&&!confirm(`确认 ${missing.map(x=>T.label(state,m.e,x)).join("、")} 本场弃权？将记录裁判处理结果，本场没有逐局比分。`))return;
+  finishEdit(s=>{
+    const existing=s.records[m.id];
+    if(existing&&(existing.status!=="live"||existing.games.flat().some(x=>x!==null)))throw Error("已有比分或赛果，请核对本场记录。");
+    if(finalize){
+      delete s.holds[m.id];s.records[m.id]={status:"done",method:"absence",sides,missing,started:null,ended:T.now(),court:null,games:[]};
+      T.clearRanking(s,m.e);
+    }else{
+      delete s.records[m.id];s.holds[m.id]={missing,at:T.now()};
+    }
+  },finalize?"已登记弃权并更新签表。":"已暂缓本场，场地可安排其他比赛。");
+}
+function rulingBox(e){
+  const r=T.standings(state,e),v=state.events[e];if(!r.review)throw Error("此项目无需缺席裁定。");
+  const choices=(i)=>`<option value="" ${!v.ruling?.medals[i]?"selected":""}>空缺</option>`+r.rows.map(x=>`<option value="${esc(x.id)}" ${v.ruling?.medals[i]===x.id?"selected":""}>${esc(T.label(state,e,x.id))}</option>`).join("");
+  const exceptions=plan.bs[e].list.filter(m=>m.final&&state.records[m.id]?.method==="absence");
+  box("裁判确认最终名次",`<div class="summaryBox"><b>${esc(v.name)}</b><br>${exceptions.length?exceptions.map(m=>esc(m.code+" · "+T.resultText(state,m,state.records[m.id]))).join("<br>"):"实际可晋级方不足两方。"}<br>请按现场赛事决定填写名次和依据。</div><div class="forms">${["冠军","亚军","季军"].map((name,i)=>`<label class="field"><span>${name}</span><select id="medal${i}">${choices(i)}</select></label>`).join("")}<label class="field"><span>裁定依据</span><input id="rulingReason" maxlength="80" placeholder="填写现场裁定原因" value="${esc(v.ruling?.reason||"")}"></label></div><div class="formFooter">${btn("close","返回")}${btn("saveRuling","确认并保存裁定",{},"primary")}</div>`,{kind:"ruling",e});
+}
+function saveRuling(){
+  const e=editor.e,medals=[0,1,2].map(i=>$("medal"+i).value||null),present=medals.filter(Boolean);
+  if(new Set(present).size!==present.length)throw Error("同一参赛方只能占一个名次。");
+  const reason=$("rulingReason").value.trim();if(!reason)throw Error("请填写裁定依据。");
+  if(!confirm("确认以上奖牌归属及空缺席位，并将裁定写入成绩单？"))return;
+  finishEdit(s=>{s.events[e].ruling={medals,reason,at:T.now()};},"裁判名次裁定已保存。");
+}
+function settingsBox(){
+  const d=state.days.map((day,i)=>`<div class="settingsDay"><h4>${T.weekdays[i]}</h4><div class="inputRow"><label class="field"><span>开赛</span><input type="time" id="time${i}" value="${day.start}"></label><label class="field"><span>场地数</span><input type="number" min="1" max="16" id="courts${i}" value="${day.courts}"></label></div><div class="inputRow"><label class="field"><span>每场预留 / 分钟</span><input type="number" min="1" max="240" id="slot${i}" value="${day.minutes}"></label><label class="field"><span>选手场间休息 / 分钟</span><input type="number" min="0" max="180" id="rest${i}" value="${day.rest}"></label></div></div>`).join("");
+  const events=T.ids.map(e=>`<div class="setEvent"><label class="field"><span>${({ms:"男子单打",ws:"女子单打",xd:"混合双打"})[e]}项目名称</span><input id="ename-${e}" maxlength="38" value="${esc(state.events[e].name)}"></label><label class="field"><span>预赛日</span><select id="eday-${e}">${T.weekdays.slice(0,3).map((n,i)=>`<option value="${i}" ${i===state.events[e].day?"selected":""}>${n}</option>`).join("")}</select></label></div>`).join("");
+  box("赛事设置",`<div class="forms"><div class="settingsGrid">${d}</div><p class="smallNote">开始时间与时长用于预排。实际开赛以叫场为准，周五先排单打，再排混双。</p><div>${events}</div><label class="field"><span>混双计划组合数</span><input id="pairTarget" type="number" min="0" max="500" value="${state.pairTarget}"></label></div><div class="formFooter">${btn("close","取消")}${btn("saveSettings","保存设置",{},"primary")}</div><hr class="divider"><h3>赛事备份</h3><p class="hint">备份包含名单、签位、比赛记录与配置。恢复时会替换此设备的赛事数据。</p><div class="actions">${btn("export","导出备份")}${btn("import","恢复备份")}</div>`,{kind:"settings"});
+}
+function saveSettings(){
+  const readNum=(id,min,max,label)=>{const v=$(id).valueAsNumber;if(!Number.isInteger(v)||v<min||v>max)throw Error(`${label}须为 ${min} 至 ${max} 的整数。`);return v;};
+  const days=T.weekdays.map((_,i)=>{
+    const start=$("time"+i).value;
+    if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(start))throw Error("请填写每一天的开赛时间。");
+    return {start,courts:readNum("courts"+i,1,16,"场地数"),minutes:readNum("slot"+i,1,240,"每场时长"),rest:readNum("rest"+i,0,180,"场间休息")};
+  });
+  const events=T.ids.map(id=>({id,name:$("ename-"+id).value.trim(),day:Number($("eday-"+id).value)}));
+  const target=readNum("pairTarget",0,500,"混双组合数");
+  if(events.some(e=>!e.name))throw Error("请填写各项目名称。");
+  if(target<state.pairs.length)throw Error("计划组合数少于现有配对，请先核对名单。");
+  if(target!==state.pairTarget&&state.events.xd.order)throw Error("混双已抽签，请先处理原签位。");
+  for(const e of events){
+    if(e.day!==state.events[e.id].day&&plan.bs[e.id].list.some(m=>state.records[m.id]))throw Error("该项目已有比赛记录，不能迁移预赛日。");
+  }
+  finishEdit(s=>{s.days=days;s.pairTarget=target;for(const e of events)Object.assign(s.events[e.id],{name:e.name,day:e.day});},"已保存赛事设置。");
+}
+function personBox(id){
+  const item=state.people.find(p=>p.id===id)||{id:null,name:"",sex:"M",entries:["ms","xd"]};
+  box(id?"编辑选手":"添加选手",`<div class="forms"><label class="field"><span>姓名</span><input id="pName" maxlength="48" value="${esc(item.name)}" placeholder="输入选手姓名"></label><label class="field"><span>性别</span><select id="pSex"><option value="M" ${item.sex==="M"?"selected":""}>男</option><option value="F" ${item.sex==="F"?"selected":""}>女</option></select></label><fieldset><legend>报名项目</legend><div class="controls">${T.ids.map(e=>`<label><input type="checkbox" id="entry-${e}" ${item.entries.includes(e)?"checked":""} ${T.allowed(e,item.sex)?"":"disabled"}> ${esc(state.events[e].name)}</label>`).join("")}</div></fieldset></div><div class="formFooter">${id?btn("removePerson","移除选手",{},"danger"):btn("close","取消")}${btn("savePerson","保存选手",{},"primary")}</div>`,{kind:"person",id});
+}
+function savePerson(remove=false){
+  const id=editor.id,old=state.people.find(p=>p.id===id),name=$("pName").value.trim(),sex=$("pSex").value;
+  const entries=remove?[]:T.ids.filter(e=>$("entry-"+e).checked&&T.allowed(e,sex));
+  if(!remove&&!name)throw Error("请填写选手姓名。");
+  const pair=state.pairs.find(p=>p.m===id||p.f===id);
+  const unpair=pair&&(remove||!entries.includes("xd")||sex!==old.sex);
+  for(const e of ["ms","ws"]){
+    if(state.events[e].order&&Boolean(old?.entries.includes(e))!==entries.includes(e))throw Error(state.events[e].name+"已确定签位。可改姓名，参赛资格需先处理原抽签。");
+  }
+  if(unpair&&state.events.xd.order)throw Error("此人的混双组合已抽签，请先处理该项目签位。");
+  if((remove||unpair)&&!confirm(remove?`移除 ${old.name}${pair?" 及其现有组合":""}？`:"修改会解散该选手现有的混双组合，继续？"))return;
+  finishEdit(s=>{
+    if(unpair)s.pairs=s.pairs.filter(p=>p.id!==pair.id);
+    if(remove){s.people=s.people.filter(p=>p.id!==id);}
+    else if(old){Object.assign(s.people.find(p=>p.id===id),{name,sex,entries});}
+    else{s.people.push({id:"p-"+T.uid(),name,sex,entries});}
+    T.cleanPools(s);
+  },remove?"已移除选手。":"已保存选手。");
+}
+function startBox(id){
+  const m=plan.lookup[id];
+  const choices=Array.from({length:state.days[m.day].courts},(_,i)=>({c:i+1,issue:T.startIssue(state,m,i+1,plan)}));
+  const first=choices.find(x=>x.c===m.court&&!x.issue)||choices.find(x=>!x.issue)||choices[0];
+  const rest=T.restRemaining(state,m,plan);
+  box("叫场开赛",`<div class="summaryBox"><b>${m.code}　${esc(state.events[m.e].name)}</b><br>${fixtureName(m)}</div><label class="field"><span>实际场地</span><select id="actualCourt">${choices.map(x=>`<option value="${x.c}" ${x.c===first.c?"selected":""}>${x.c} 号场${x.issue?"（暂不可用）":""}</option>`).join("")}</select></label><p class="hint" id="startHint">${esc(first.issue||"选手及场地均可叫场。")}</p>${rest?`<p class="infoBar">同日最近一场结束后，距设定的休息间隔还差 ${rest} 分钟。</p>`:""}<div class="formFooter">${btn("close","返回")}${btn("confirmStart","确认开赛",{},"primary",!!first.issue)}</div>`,{kind:"start",id});
+}
+function doStart(){
+  const m=plan.lookup[editor.id],court=Number($("actualCourt").value),issue=T.startIssue(state,m,court,plan);
+  if(issue)throw Error(issue);
+  const rest=T.restRemaining(state,m,plan);
+  if(rest&&!confirm(`距设定休息间隔还差 ${rest} 分钟。已与选手核实提前开赛？`))return;
+  finishEdit(s=>{
+    s.records[m.id]={status:"live",sides:T.sides(s,m),court,started:T.now(),ended:null,games:[]};
+  },"开赛已记录。");
+}
+function matchBox(id){
+  const m=plan.lookup[id],r=state.records[id];if(!r)throw Error("请先叫场开赛。");
+  if(r.method==="absence"){
+    box("本场弃权记录",`<div class="summaryBox"><b>${m.code}　${esc(state.events[m.e].name)}</b><br>${esc(T.resultText(state,m,r))}</div><p class="hint">处理时间　${esc(localTime(r.ended))}。本场未上场，无实打比分。</p><div class="formFooter">${btn("retract","撤回本场处理",{},"danger")}${btn("close","关闭")}</div>`,{kind:"absenceRecord",id});
+    return;
+  }
+  const labels=r.sides.map(x=>T.label(state,m.e,x));
+  const saved=r.games||[];
+  box(r.status==="done"?"查看与更正赛果":"录入逐局比分",`<div class="summaryBox"><b>${m.code}　${esc(state.events[m.e].name)}　${r.court} 号场</b><br>甲方　${esc(labels[0])}<br>乙方　${esc(labels[1])}</div><p class="smallNote">实际开赛　${esc(localTime(r.started))}${r.ended?"　·　结束　"+esc(localTime(r.ended)):""}</p><div class="gameRow"><span></span><b>甲方得分</b><span></span><b>乙方得分</b></div>${[0,1,2].map(i=>`<div class="gameRow"><b>第 ${i+1} 局</b><input id="g${i}a" aria-label="第${i+1}局甲方得分" type="number" min="0" max="16" step="1" inputmode="numeric" value="${saved[i]?.[0]??""}"><span>∶</span><input id="g${i}b" aria-label="第${i+1}局乙方得分" type="number" min="0" max="16" step="1" inputmode="numeric" value="${saved[i]?.[1]??""}"></div>`).join("")}<p class="smallNote">三局两胜。15∶14 继续，16∶14、16∶15 可终局。连胜两局时第三局留空。</p><p id="scorePreview" class="hint" aria-live="polite"></p><div class="formFooter">${btn("retract",r.status==="live"?"撤销开赛":"撤回本场结果",{},"danger")}<div class="actions">${r.status==="live"?btn("draft","暂存比分"):""}${btn("finish",r.status==="done"?"保存更正":"确认完赛",{},"primary")}</div></div>`,{kind:"match",id});
+  scorePreview();
+}
+function values(){
+  return [0,1,2].map(i=>["a","b"].map(side=>{const input=$(`g${i}${side}`);return input.validity.badInput?NaN:input.value===""?null:input.valueAsNumber;}));
+}
+function scorePreview(){
+  const g=values(),two=T.score(g.slice(0,2));
+  for(const side of ["a","b"]){const input=$("g2"+side);input.disabled=!!two;if(two)input.value="";}
+  const complete=T.score(two?g.slice(0,2):g);
+  $("scorePreview").textContent=complete?`${T.label(state,plan.lookup[editor.id].e,state.records[editor.id].sides[complete.winner])} 以 ${Math.max(...complete.wins)} 比 ${Math.min(...complete.wins)} 获胜。`:"";
+}
+function recordScore(draft){
+  const id=editor.id,m=plan.lookup[id],old=state.records[id],g=values();
+  while(g.length&&g.at(-1).every(x=>x===null))g.pop();
+  if(g.flat().some(x=>x!==null&&(!Number.isInteger(x)||x<0||x>16)))throw Error("每局只能填写 0 至 16 的整数。");
+  if(draft){
+    if(old.status!=="live")throw Error("只有进行中的比赛可以暂存。");
+    finishEdit(s=>{s.records[id].games=g;},"比分已暂存，比赛仍在进行中。");return;
+  }
+  const result=T.score(g);
+  if(!result)throw Error("请核对逐局终分。15 分须领先至少 2 分，16 分只接受 16∶14 或 16∶15，先胜两局结束。");
+  const oldScore=old.status==="done"?T.score(old.games):null;
+  const changed=JSON.stringify(g)!==JSON.stringify(old.games);
+  if(oldScore&&oldScore.winner!==result.winner){
+    const used=T.dependents(state,m,plan);if(used.length)throw Error("下游场次已有记录，请先依次撤回 "+used.reverse().join("、")+"。");
+  }
+  if(oldScore&&changed&&!confirm("保存更正并重新计算本项目的晋级与排名？"))return;
+  finishEdit(s=>{
+    const r=s.records[id];r.games=g;r.status="done";r.ended=r.ended||T.now();
+    if(changed&&(m.final||oldScore?.winner!==result.winner))T.clearRanking(s,m.e);
+  },"已保存赛果并更新晋级与排名。");
+}
+function retract(){
+  const id=editor.id,m=plan.lookup[id],used=T.dependents(state,m,plan);
+  if(used.length)throw Error("请先撤回下游场次 "+used.reverse().join("、")+"。");
+  if(!confirm(state.records[id]?.method==="absence"?"撤回本场弃权裁定并重新安排此场比赛？":"撤回本场的开赛和比分记录，将其恢复为可叫场？"))return;
+  finishEdit(s=>{delete s.records[id];T.clearRanking(s,m.e);},"已撤回本场记录。");
+}
+let printingKind=null;
+function printDocument(kind,openPrint=true){
+  const d=ui.day,rows=plan.days[d],today=T.weekdays[d]+"　"+esc(dayName(d)),safeTime=t=>t?esc(localTime(t)):"";
+  const location=m=>{const r=state.records[m.id];return r?.method==="absence"?"未占场地":(r?.court||m.court)+" 号场";};
+  const detail=m=>{
+    const r=state.records[m.id],hold=state.holds[m.id];
+    if(r?.status==="done")return esc(T.resultText(state,m,r));
+    if(hold)return "等候 "+hold.missing.map(id=>esc(T.label(state,m.e,id))).join("、");
+    return "";
+  };
+  const resultsTable=list=>`<table><thead><tr><th>场次 / 阶段</th><th>场地 / 预计</th><th>甲方 / 乙方</th><th>状态 / 结果</th></tr></thead><tbody>${list.map(m=>`<tr><td>${m.code}<br>${stageName(m)}</td><td>${location(m)}${state.records[m.id]?.method==="absence"?"":"<br>"+T.formatTime(m.time)}</td><td>${m.refs.map(ref=>esc(T.fallback(state,plan.bs[m.e],m.e,ref))).join("<br>")}</td><td>${currentStatus(m)[1]}<br>${detail(m)}</td></tr>`).join("")}</tbody></table>`;
+  let html="";
+  if(kind==="bracket")html=`<h1>${esc(state.events[ui.event].name)} · 对阵图</h1>`+bracketContent(ui.event);
+  if(kind==="schedule")html=`<h1>${today} · 当日赛程</h1><p>三局两胜，15 分制，16 分封顶。时间为预排，以现场叫场为准。</p>${resultsTable(rows)}`;
+  if(kind==="sheets")html=`<h1>${today} · 裁判记分表</h1>`+rows.map(m=>{
+    const r=state.records[m.id],res=T.outcome(r);
+    const title=`<h3>${m.code}　${esc(state.events[m.e].name)}　${stageName(m)}　${location(m)}</h3>`;
+    if(res?.administrative)return `<section class="printBox">${title}<p>${fixtureName(m)}</p><p>${detail(m)}　　登记时间 ${safeTime(r.ended)}</p>裁判签名　____________</section>`;
+    return `<section class="printBox">${title}<p>预计 ${T.formatTime(m.time)}　　开赛 ${safeTime(r?.started)||"________"}　　结束 ${safeTime(r?.ended)||"________"}</p>${state.holds[m.id]?"<p>本场暂缓，"+detail(m)+"</p>":""}<table><thead><tr><th>对阵</th><th>第 1 局</th><th>第 2 局</th><th>第 3 局</th></tr></thead><tbody>${m.refs.map((ref,i)=>`<tr><td>${i?"乙":"甲"}　${esc(T.fallback(state,plan.bs[m.e],m.e,ref))}</td>${[0,1,2].map(j=>`<td>${r?.games?.[j]?.[i]??"　"}</td>`).join("")}</tr>`).join("")}</tbody></table>胜方　${res?esc(T.label(state,m.e,r.sides[res.winner])):"____________"}　　 裁判签名　____________</section>`;
+  }).join("");
+  if(kind==="rank")html="<h1>羽毛球赛事成绩单</h1>"+T.ids.map(e=>{
+    const r=T.standings(state,e),v=state.events[e];
+    const status=v.paused?"项目暂缓":r.closed?"名次已定":r.review?"等待裁判确认名次":r.tie?"三方同分，待现场抽签定序":`决赛已结束 ${r.played} / ${r.total} 场，名次待定`;
+    const medals=["冠军","亚军","季军"].map((name,i)=>name+"　"+(r.closed?(r.medals[i]?esc(T.label(state,e,r.medals[i])):"空缺"):"待定")).join("　　 ");
+    return `<h2>${esc(v.name)}</h2><p>${status}　　${medals}</p><table><thead><tr><th>决赛选手 / 组合</th><th>胜场</th><th>净胜局</th><th>净胜分</th></tr></thead><tbody>${r.rows.map(x=>`<tr><td>${esc(T.label(state,e,x.id))}</td><td>${x.w}</td><td>${x.g}</td><td>${x.p}</td></tr>`).join("")}</tbody></table>${r.exceptional?"<p>统计仅含实际完赛的比分。</p>":""}${v.lot?"<p>同分抽签定序 · "+safeTime(v.lotAt)+"</p>":""}${v.ruling?"<p>裁定依据　"+esc(v.ruling.reason)+"　"+safeTime(v.ruling.at)+"</p>":""}`;}).join("")+"<h2>已结束场次（含弃权）</h2>"+resultsTable(plan.all.filter(m=>state.records[m.id]?.status==="done"));
+  $("printView").innerHTML=html;
+  if(openPrint){printingKind=kind;window.print();}
+}
+window.addEventListener("beforeprint",()=>printDocument(printingKind||(ui.view==="rank"?"rank":"schedule"),false));
+window.addEventListener("afterprint",()=>{printingKind=null;});
+function exportBackup(){
+  const data=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(data),link=document.createElement("a");
+  const date=new Date();const stamp=[date.getFullYear(),T.pad(date.getMonth()+1),T.pad(date.getDate()),"-",T.pad(date.getHours()),T.pad(date.getMinutes())].join("");
+  link.href=url;link.download="羽毛球赛事备份-"+stamp+".json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
+}
+$("backupInput").addEventListener("change",async event=>{
+  const file=event.target.files?.[0];event.target.value="";if(!file)return;
+  try{
+    const imported=T.validate(JSON.parse((await file.text()).replace(/^\uFEFF/,"")));
+    if(!confirm(`用备份中的 ${imported.people.length} 名选手、${Object.keys(imported.records).length} 条场次记录替换当前赛事？`))return;
+    runEdit(()=>{
+      if(!storageOk){
+        try{localStorage.setItem(key,JSON.stringify(imported));storageOk=true;savedRev=imported.revision;warning="";}catch{warning="已在本页恢复备份。浏览器仍无法保存，请继续导出备份。";}
+        state=imported;closeBox();render();
+      }else{finishEdit(s=>{for(const k of Object.keys(s))delete s[k];Object.assign(s,imported);});}
+      note("已恢复赛事备份。");
+    });
+  }catch(err){errorText("恢复失败。"+(err.message||"文件格式不正确。"));}
+});
+
+function moveToPool(e,id,add,all=false){
+  if(!T.ids.includes(e)||state.events[e].order||state.events[e].paused)return;
+  const eligible=T.available(state,e);
+  if(!all&&!eligible.includes(id))return;
+  const changed=all?eligible.length!==state.events[e].pool.length:state.events[e].pool.includes(id)!==add;
+  if(!changed)return;
+  if(all&&!confirm(`确认其余 ${eligible.length-state.events[e].pool.length} ${e==="xd"?"对组合的两名搭档均":"名选手均"}已到场，一起加入签池？`))return;
+  let drew=false;
+  commit(s=>{
+    const event=s.events[e];
+    if(all)event.pool=eligible.slice();
+    else if(add)event.pool.push(id);
+    else event.pool=event.pool.filter(x=>x!==id);
+    if(add&&event.auto&&T.autoReady(s,e)){
+      T.performDraw(s,e);lastReveal=e;drew=true;
+    }
+  });
+  if(drew)note("签池已满，已自动抽出对阵和轮空签位。");
+}
+function gotoView(v){
+  if(!(v in names))return;
+  ui.view=v;ui.filter="all";lastReveal=null;
+  if(v==="draw"&&ui.day===3)ui.day=state.events[ui.event].day;
+  render();window.scrollTo({top:0,behavior:"instant"});
+}
+function dispatch(action,data){
+  const {id,e}=data;
+  switch(action){
+    case "nav":return gotoView(data.view);
+    case "day":ui.day=Number(data.day);ui.filter="all";if(ui.view==="draw"&&ui.day===3)ui.view="schedule";return render();
+    case "event":ui.event=e;return render();
+    case "filter":ui.filter=data.filter;return render();
+    case "scheduleDay":ui.day=Number(data.day);return gotoView("schedule");
+    case "toMixed":ui.event="xd";ui.day=state.events.xd.day;return gotoView("draw");
+    case "settings":return settingsBox();
+    case "saveSettings":return saveSettings();
+    case "close":return closeBox();
+    case "person":return personBox(id||null);
+    case "savePerson":return savePerson();
+    case "removePerson":return savePerson(true);
+    case "pair":{
+      const m=$("pairM").value,f=$("pairF").value;
+      if(!m||!f)throw Error("请先选择一名男选手和一名女选手。");
+      commit(s=>{if(s.events.xd.order||s.pairs.length>=s.pairTarget||s.pairs.some(p=>p.m===m||p.f===f))throw Error("所选搭档或组合数已发生变化。");s.pairs.push({id:"t-"+T.uid(),m,f});});
+      return note("组合已加入混双候选名单。");
+    }
+    case "unpair":{
+      if(state.events.xd.order)throw Error("混双签位已确定。");
+      if(!confirm(`解散 ${T.label(state,"xd",id)} 这对组合？`))return;
+      return commit(s=>{s.pairs=s.pairs.filter(p=>p.id!==id);T.cleanPools(s);});
+    }
+    case "in":return moveToPool(e,id,true);
+    case "out":return moveToPool(e,id,false);
+    case "fill":return moveToPool(e,null,true,true);
+    case "draw":{
+      const v=state.events[e];
+      if(v.pool.length<2)throw Error("至少两方到场才能开签。");
+      if(v.pool.length!==T.required(state,e)||v.pool.length===2)return actualDrawBox(e);
+      commit(s=>{T.performDraw(s,e);lastReveal=e;});return note("抽签完成。");
+    }
+    case "actualDraw":{
+      const event=editor.e;
+      finishEdit(s=>{T.performDraw(s,event,true);lastReveal=event;},"已按实际到场名单生成签位和赛程。");return;
+    }
+    case "attendance":return attendanceBox(e);
+    case "saveAttendance":return saveAttendance();
+    case "pauseEvent":{
+      if(state.events[e].order)throw Error("本项目已开签。");
+      if(!confirm("暂缓本项目并释放预排场次？已登记名单会保留，可随时恢复。"))return;
+      return commit(s=>{s.events[e].paused=true;});
+    }
+    case "resumeEvent":return commit(s=>{s.events[e].paused=false;});
+    case "redraw":{
+      if(plan.bs[e].list.some(m=>state.records[m.id]))throw Error("本项目已有开赛或赛果记录，请在相应场次处理缺席。");
+      if(!confirm("仅撤销本项目原签位并返回签到。当前入池和缺席名单保留，调整后重新抽签？"))return;
+      return commit(s=>{
+        for(const m of plan.bs[e].list)delete s.holds[m.id];
+        Object.assign(s.events[e],{order:null,drawnAt:null,auto:false,finalDraw:null,finalDrawAt:null});
+        T.clearRanking(s,e);lastReveal=null;
+      });
+    }
+    case "absence":return absenceBox(id);
+    case "saveHold":return decideAbsence(false);
+    case "walkover":return decideAbsence(true);
+    case "resumeMatch":return commit(s=>{delete s.holds[id];});
+    case "ruling":return rulingBox(e);
+    case "fridayDraw":{
+      const v=state.events[e],b=plan.bs[e];
+      const players=b.finalists.map(ref=>T.resolve(state,e,ref,b)).filter(Boolean);
+      if(v.legacyFinal||v.finalDraw||players.length!==3||!T.qualifierReady(state,b,e))throw Error("请先完成本项目的三强晋级赛。");
+      if(!confirm("对三强重新随机抽签？前两签进行三进二，第三签轮空直进决赛。"))return;
+      return commit(s=>{s.events[e].finalDraw=T.shuffle(players);s.events[e].finalDrawAt=T.now();});
+    }
+    case "resetFridayDraw":{
+      if(plan.bs[e].list.some(m=>m.final&&(state.records[m.id]||state.holds[m.id])))throw Error("周五比赛已有记录，请先处理对应场次。");
+      if(!confirm("撤销本项目周五抽签结果并重新抽签？"))return;
+      return commit(s=>{s.events[e].finalDraw=null;s.events[e].finalDrawAt=null;T.clearRanking(s,e);});
+    }
+    case "saveRuling":return saveRuling();
+    case "start":return startBox(id);
+    case "confirmStart":return doStart();
+    case "match":return matchBox(id);
+    case "draft":return recordScore(true);
+    case "finish":return recordScore(false);
+    case "retract":return retract();
+    case "lot":{
+      const before=T.standings(state,e);if(!before.tie)throw Error("当前无需定序抽签。");
+      if(!confirm("三方成绩完全相同。现在公开抽签，依次确定冠军、亚军、季军？"))return;
+      commit(s=>{s.events[e].lot=T.shuffle(before.rows.map(r=>r.id));s.events[e].lotAt=T.now();});return note("同分抽签结果已保存。");
+    }
+    case "export":return exportBackup();
+    case "import":return $("backupInput").click();
+    case "printSchedule":return printDocument("schedule");
+    case "printBracket":return printDocument("bracket");
+    case "printSheets":return printDocument("sheets");
+    case "printRanks":return printDocument("rank");
+  }
+}
+const editingActions=new Set(["fridayDraw","resetFridayDraw","actualDraw","pauseEvent","resumeEvent","saveAttendance","saveHold","walkover","resumeMatch","saveRuling","in","out","fill","draw","redraw","pair","unpair","lot","saveSettings","savePerson","removePerson","confirmStart","draft","finish","retract"]);
+document.addEventListener("click",event=>{
+  const trigger=event.target.closest("button[data-action]");
+  if(!trigger||trigger.disabled)return;
+  const action=trigger.dataset.action,data={...trigger.dataset};
+  if(editingActions.has(action)){runEdit(()=>dispatch(action,data));return;}
+  try{dispatch(action,data);}catch(error){errorText(error.message||"操作未完成，请重试。");}
+});
+document.addEventListener("change",event=>{
+  const el=event.target;
+  try{
+    if(el.id==="autoDraw"){
+      const e=el.dataset.e,auto=el.checked;
+      runEdit(()=>commit(s=>{s.events[e].auto=auto;if(auto&&T.autoReady(s,e)){T.performDraw(s,e);lastReveal=e;}}));return;
+    }
+    if(el.id==="pSex"){
+      const previously=$("entry-ms").checked||$("entry-ws").checked;
+      for(const e of ["ms","ws"]){const permitted=T.allowed(e,el.value);$("entry-"+e).disabled=!permitted;$("entry-"+e).checked=permitted&&previously;}
+    }
+    if(el.id==="actualCourt"){
+      const issue=T.startIssue(state,plan.lookup[editor.id],Number(el.value),plan);
+      $("startHint").textContent=issue||"选手及场地均可叫场。";
+      $("dialog").querySelector('[data-action="confirmStart"]').disabled=!!issue;
+    }
+  }catch(error){errorText(error.message);}
+});
+document.addEventListener("input",event=>{if(editor?.kind==="match"&&/^g[0-2][ab]$/.test(event.target.id))scorePreview();});
+$("dialog").addEventListener("cancel",()=>{editor=null;});
+function highlight(zone){
+  document.querySelectorAll("[data-zone].over").forEach(el=>{if(el!==zone)el.classList.remove("over");});
+  if(zone)zone.classList.add("over");
+}
+function dropCard(data,target){
+  if(!target||data.e!==ui.event||data.source===target.dataset.zone)return;
+  runEdit(()=>moveToPool(data.e,data.id,target.dataset.zone==="pool"));
+}
+let dragging=null;
+document.addEventListener("dragstart",event=>{
+  const card=event.target.closest("[data-entry]");if(!card)return;
+  dragging={e:card.dataset.event,id:card.dataset.entry,source:card.dataset.source};
+  event.dataTransfer.effectAllowed="move";event.dataTransfer.setData("text/plain",dragging.id);
+});
+document.addEventListener("dragover",event=>{
+  if(!dragging)return;
+  const zone=event.target.closest("[data-zone]");if(!zone)return;
+  event.preventDefault();event.dataTransfer.dropEffect="move";highlight(zone);
+});
+document.addEventListener("drop",event=>{
+  if(!dragging)return;
+  event.preventDefault();const data=dragging;dragging=null;highlight(null);dropCard(data,event.target.closest("[data-zone]"));
+});
+document.addEventListener("dragend",()=>{dragging=null;highlight(null);});
+let touch=null,ghost=null,scrollFrame=0;
+function cleanupTouch(){
+  cancelAnimationFrame(scrollFrame);scrollFrame=0;ghost?.remove();ghost=null;touch=null;highlight(null);
+}
+function touchScroll(){
+  scrollFrame=0;if(!touch||!ghost)return;
+  const margin=66,delta=touch.y<margin?-9:touch.y>innerHeight-margin?9:0;
+  if(delta){window.scrollBy(0,delta);highlight(document.elementFromPoint(touch.x,touch.y)?.closest("[data-zone]"));}
+  scrollFrame=requestAnimationFrame(touchScroll);
+}
+document.addEventListener("pointerdown",ev=>{
+  if(ev.pointerType==="mouse"||ev.target.closest("button")||touch)return;
+  const card=ev.target.closest("[data-entry]");if(!card)return;
+  touch={pointer:ev.pointerId,x0:ev.clientX,y0:ev.clientY,x:ev.clientX,y:ev.clientY,card,data:{e:card.dataset.event,id:card.dataset.entry,source:card.dataset.source}};
+  card.setPointerCapture(ev.pointerId);
+});
+document.addEventListener("pointermove",ev=>{
+  if(!touch||ev.pointerId!==touch.pointer)return;
+  touch.x=ev.clientX;touch.y=ev.clientY;
+  if(!ghost&&Math.hypot(touch.x-touch.x0,touch.y-touch.y0)<6)return;
+  if(!ghost){ghost=document.createElement("div");ghost.className="dragGhost";ghost.textContent=T.label(state,touch.data.e,touch.data.id);document.body.append(ghost);scrollFrame=requestAnimationFrame(touchScroll);}
+  ghost.style.left=(touch.x+9)+"px";ghost.style.top=(touch.y-24)+"px";
+  highlight(document.elementFromPoint(touch.x,touch.y)?.closest("[data-zone]"));ev.preventDefault();
+},{passive:false});
+document.addEventListener("pointerup",ev=>{
+  if(!touch||ev.pointerId!==touch.pointer)return;
+  const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest("[data-zone]"),data=touch.data,wasDragging=!!ghost;
+  cleanupTouch();if(wasDragging)dropCard(data,target);
+});
+document.addEventListener("pointercancel",ev=>{if(ev.pointerId===touch?.pointer)cleanupTouch();});
+render();
+
+})();</script></body></html>
