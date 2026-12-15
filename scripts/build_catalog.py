@@ -18,7 +18,7 @@ assert {p.resolve() for p in (DOCS/'assets').rglob('*') if p.is_file()}==expecte
 res=DOCS/'resources';res.mkdir(exist_ok=True)
 for p in res.glob('*.md'):
     if p.stem not in ids: p.unlink()
-lines=['# Lucas Knowledge Hub','','统一浏览、检索与下载公开知识成果。','',f'**{len(items)} 份资源 · {len(cats)} 个分类**','','> 当前为 V1.0 示例库，不含真实公司资料。','','使用顶部搜索框查找资源名称、摘要或 Markdown 页面正文。','']
+lines=['# Lucas Knowledge Hub','','统一浏览、检索与下载公开知识成果。','',f'**{len(items)} 份资源 · {len(cats)} 个分类**','','> 本站仅展示已获公开授权的资料。','','使用顶部搜索框查找资源名称、摘要或 Markdown 页面正文。','','[进入视觉资产库](visual.md)','']
 for cat in cats:
     group=[x for x in items if x['category']==cat]
     lines += [f'## {cat}（{len(group)}）','']
@@ -30,8 +30,22 @@ for cat in cats:
 for x in items:
     asset=DOCS/x['file']; url='../'+x['file']; demo='示例资料' if x.get('demo') else '公开资料'
     out=[f"# {x['title']}",'',f"**{x['category']} · {x['kind']} · V{x['version']} · {demo}**",'',x['summary'],'',f'[下载原文件]({url}){{: download="{x["id"] + (".md" if asset.name.endswith(".md.txt") else asset.suffix)}" }}','']
+    if asset.suffix.lower() in {'.png','.jpg','.jpeg','.webp','.gif'}: out += [f'![作品预览]({url})', '']
     if asset.suffix=='.html': out += [f'[在线打开]({url})', '']
     if asset.name.endswith('.md.txt'): out += ['## 正文','',asset.read_text(encoding='utf-8')]
     elif asset.suffix=='.csv': out += ['## 内容预览','','\x60\x60\x60csv',asset.read_text(encoding='utf-8').strip(),'\x60\x60\x60']
     (res/(x['id']+'.md')).write_text('\n'.join(out)+'\n',encoding='utf-8')
 print(f'PASS: {len(items)} public resources, {len(cats)} categories, asset allowlist validated')
+
+# Public gallery is derived ONLY from the already-validated public catalog.
+visuals=[x for x in items if Path(x['file']).suffix.lower() in {'.png','.jpg','.jpeg','.webp','.gif'}]
+gallery=['# 视觉资产库','','仅展示已获公开授权的视觉作品。点击作品可阅读详情及下载原件。','',f'**{len(visuals)} 项公开视觉资产**','','[返回知识库首页](index.md)','']
+if not visuals: gallery += ['暂无已公开的视觉作品。','']
+for cat in cats:
+    group=[x for x in visuals if x['category']==cat]
+    if not group: continue
+    gallery += [f'## {cat}','']
+    for x in group:
+        gallery += [f"### {x['title']}",'',f"![作品预览]({x['file']}){{: loading=lazy width=320 }}",'',f"V{x['version']} · {x['kind']}",'',f"[查看详情](resources/{x['id']}.md) · [下载原图]({x['file']}){{: download }}",'']
+(DOCS/'visual.md').write_text('\n'.join(gallery)+'\n',encoding='utf-8')
+print(f'PASS: {len(visuals)} authorized public visual assets')
