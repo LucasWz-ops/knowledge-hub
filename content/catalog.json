@@ -31,5 +31,16 @@
     "file": "assets/demo-html.html",
     "release": "public",
     "demo": true
+  },
+  {
+    "id": "demo-archive",
+    "title": "知识库归档与分享示例",
+    "category": "AI 能力中心",
+    "kind": "操作指南",
+    "version": "1.0",
+    "summary": "演示 AI 成果的授权、分类、版本、归档和分享链接。",
+    "file": "assets/demo-archive.md.txt",
+    "release": "public",
+    "demo": true
   }
 ]
