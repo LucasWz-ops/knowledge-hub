@@ -20,8 +20,14 @@ if(typeof document!=='undefined'){
  let current='',saved=false;
  function render(){ $('connected').hidden=!current; if(current){$('open-gallery').href=current;$('store-state').textContent=saved?'本机已保存入口。打开时仍需账号授权。':'本次会话连接；未保存到本机。';$('remember').disabled=saved} }
  try{const v=localStorage.getItem(KEY);if(v){current=privateUrl(v);saved=true}}catch{}
- const hash=new URLSearchParams(location.hash.slice(1)), gallery=hash.get('gallery');
- if(gallery){try{if(!FILE_ID.test(gallery))throw Error('连接参数无效');current=privateUrl('https://chatgpt.com/library?file_id='+gallery+'&account_id=personal');saved=false;status('已预填私人图库入口，仅在此会话打开。')}catch(e){status(e.message)}try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
+ function activateFromFragment(){
+  const gallery=new URLSearchParams(location.hash.slice(1)).get('gallery');
+  if(!gallery)return;
+  try{if(!FILE_ID.test(gallery))throw Error('连接参数无效');current=privateUrl('https://chatgpt.com/library?file_id='+gallery+'&account_id=personal');saved=false;status('已预填私人图库入口，仅在此会话打开。')}catch(e){status(e.message)}
+  try{history.replaceState(null,'',location.pathname+location.search)}catch{}render();
+ }
+ window.addEventListener('hashchange',activateFromFragment);
+ activateFromFragment();
  $('connect-form').onsubmit=e=>{e.preventDefault();try{current=privateUrl($('gallery-url').value);saved=false;$('gallery-url').value='';status('图库已连接；点击打开图库。');render()}catch(e){status(e.message)}};
  $('remember').onclick=()=>{if(!current)return;try{localStorage.setItem(KEY,current);saved=true;render();status('入口已保存到当前浏览器。')}catch{status('此浏览器无法保存入口。')}};
  $('clear').onclick=()=>{current='';saved=false;try{localStorage.removeItem(KEY)}catch{}render();status('已清除此设备的连接，不会删除私有文件。')};
