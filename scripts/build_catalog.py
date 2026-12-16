@@ -18,7 +18,7 @@ assert {p.resolve() for p in (DOCS/'assets').rglob('*') if p.is_file()}==expecte
 res=DOCS/'resources';res.mkdir(exist_ok=True)
 for p in res.glob('*.md'):
     if p.stem not in ids: p.unlink()
-lines=['# Lucas Knowledge Hub','','统一浏览、检索与下载公开知识成果。','',f'**{len(items)} 份资源 · {len(cats)} 个分类**','','> 本站仅展示已获公开授权的资料。','','使用顶部搜索框查找资源名称、摘要或 Markdown 页面正文。','','[进入视觉资产库](visual.md)','']
+lines=['# Lucas Knowledge Hub','','统一访问公开知识成果与本人授权的私有资产。','',f'**{len(items)} 份资源 · {len(cats)} 个分类**','','> 公开目录只展示已获公开授权的资料。私有视觉图库通过个人账号进入，原件不会进入公开站点。','','使用顶部搜索框查找资源名称、摘要或 Markdown 页面正文。','','**[进入私有资产库](private.html)** · [进入公开视觉资产库](visual.md)','']
 for cat in cats:
     group=[x for x in items if x['category']==cat]
     lines += [f'## {cat}（{len(group)}）','']
@@ -39,8 +39,8 @@ print(f'PASS: {len(items)} public resources, {len(cats)} categories, asset allow
 
 # Public gallery is derived ONLY from the already-validated public catalog.
 visuals=[x for x in items if Path(x['file']).suffix.lower() in {'.png','.jpg','.jpeg','.webp','.gif'}]
-gallery=['# 视觉资产库','','仅展示已获公开授权的视觉作品。点击作品可阅读详情及下载原件。','',f'**{len(visuals)} 项公开视觉资产**','','[返回知识库首页](index.md)','']
-if not visuals: gallery += ['暂无已公开的视觉作品。','']
+gallery=['# 公开视觉资产库','','仅展示已获公开授权的视觉作品。点击作品可阅读详情及下载原件。','',f'**{len(visuals)} 项公开视觉资产**','','[进入私有资产库](private.html) · [返回知识库首页](index.md)','']
+if not visuals: gallery += ['暂无已公开的视觉作品。已私有归档的图片请从上方私有资产库进入。','']
 for cat in cats:
     group=[x for x in visuals if x['category']==cat]
     if not group: continue
