@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>私有视觉资产 · Lucas Knowledge Hub</title><link rel="stylesheet" href="private-ui.css"><script defer src="private-ui.js"></script></head>
+<body><header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">Lucas Knowledge Hub</a><nav aria-label="站点导航"><a href="index.html">公开知识库</a><a href="visual.html">公开图库</a><span aria-current="page">私有视觉资产</span></nav></div></header>
+<main><section class="hero"><div><h1>私有视觉资产库</h1><p class="subtext">在任意可访问 ChatGPT 的设备，用自己的账号打开私有图库。无需依赖 Google Drive。</p></div><a class="primary" href="https://chatgpt.com/library" target="_blank" rel="noopener noreferrer">打开我的文件库</a></section>
+<section class="panel"><div class="section-head"><div><h2>我的图库入口</h2><p class="muted">可连接一个属于你的 ChatGPT 文件库图库或目录。私人内容不会进入公开网站。</p></div></div>
+<div id="connected" class="root-list" hidden><div class="root-row"><strong>已连接私有图库</strong><a id="open-gallery" target="_blank" rel="noopener noreferrer">打开图库</a></div><p class="muted" id="store-state"></p><button type="button" class="outline" id="remember">在此设备保存入口</button><button type="button" class="quiet" id="clear">清除本机连接</button></div>
+<form id="connect-form"><label for="gallery-url">私有图库或目录链接<input id="gallery-url" required type="url" placeholder="https://chatgpt.com/library?file_id=…" autocomplete="off"></label><button type="submit" class="primary">连接图库</button></form>
+<p id="status" class="status" aria-live="polite"></p></section>
+<section class="panel"><h2>如何访问</h2><ol><li>登录你的 ChatGPT 账号，打开文件库。</li><li>进入「Lucas Knowledge Hub」→「视觉资产库」，打开最新私有图库 HTML 文件。</li><li>图库支持按项目检索、预览及打开原件。如网页预览不可交互，可下载 HTML 后在本地浏览器打开。</li></ol><p class="muted">共享电脑上不要保存连接；使用后退出 ChatGPT 账号。账号授权、网络或地区限制仍可能影响访问。</p></section>
+<footer><p>本站不保存个人资产、缩略图、账户凭据或私有文件链接。仅在你选择保存时，该设备浏览器保存已连接的入口。</p></footer>
+</main></body></html>
